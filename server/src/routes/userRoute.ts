@@ -1,8 +1,8 @@
 import { Router } from "express";
 import {
-  registerUser,
-  alterEmail,
-  deleteUser,
+    registerUser,
+    alterEmail,
+    deleteUser,
 } from "../controller/userController.ts";
 
 const router = Router();

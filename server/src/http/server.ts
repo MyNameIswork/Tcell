@@ -13,20 +13,20 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 app.disable("x-powered-by");
 app.use("/", (req: Request, _, next: NextFunction) => {
-  console.log(`Method: ${req.method} | Path: ${req.path}`);
-  next();
+    console.log(`Method: ${req.method} | Path: ${req.path}`);
+    next();
 });
 app.use("/api/v1", router);
 
 const port = process.env.PORT as string;
 
 serverHTTP.listen(port, async () => {
-  try {
-    console.log(`Servidor rodando na porta ${port}`);
-    await conn();
-  } catch (error) {
-    console.error(
-      `Não foi possível iniciar o servidor. \nError: ${error.message}`
-    );
-  }
+    try {
+        console.log(`Servidor rodando na porta ${port}`);
+        await conn();
+    } catch (error) {
+        console.error(
+            `Não foi possível iniciar o servidor. \nError: ${error.message}`
+        );
+    }
 });
