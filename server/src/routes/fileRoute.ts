@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createFile, deleteFile } from "../controller/fileController.ts";
+import { createFile, deleteFile } from "../controller/fileController";
 
 const router = Router();
 

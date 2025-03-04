@@ -4,12 +4,12 @@ import type { NextFunction, Request } from "express";
 const app = express();
 
 import { createServer } from "node:http";
-import conn from "../database/conn.ts";
-import router from "../routes/index.ts";
+import conn from "../database/conn";
+import router from "../routes/index";
 import bodyParser from "body-parser";
 const serverHTTP = createServer(app);
 import cors from "cors";
-import { corsConfig } from "../config/corsConfig.ts";
+import { corsConfig } from "../config/corsConfig";
 
 app.use(cors(corsConfig));
 app.use(bodyParser.json());
@@ -27,9 +27,10 @@ serverHTTP.listen(port, async () => {
     try {
         console.log(`Servidor rodando na porta ${port}`);
         await conn();
-    } catch (error) {
-        console.error(
-            `Não foi possível iniciar o servidor. \nError: ${error.message}`
-        );
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 });

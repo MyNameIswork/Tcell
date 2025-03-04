@@ -1,8 +1,8 @@
 import { z } from "zod";
 import type { Request, Response } from "express";
-import linkModel from "../models/linkModel.ts";
+import linkModel from "../models/linkModel";
 import { Types } from "mongoose";
-import userModel from "../models/userModel.ts";
+import userModel from "../models/userModel";
 
 export const createLink = async (req: Request, res: Response): Promise<any> => {
     const bodySchema = z.array(
@@ -62,11 +62,11 @@ export const createLink = async (req: Request, res: Response): Promise<any> => {
             );
         }
         return res.status(201).json({ msg: "Link criado com sucesso!" });
-    } catch (error) {
-        return res.status(500).json({
-            error: "Não foi possível criar um link",
-            details: error.message,
-        });
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 };
 
@@ -103,10 +103,10 @@ export const deleteLink = async (req: Request, res: Response): Promise<any> => {
         }
         await linkModel.findByIdAndDelete(data.linkId);
         return res.status(200).json({ error: "Link deletado com sucesso!" });
-    } catch (error: any) {
-        return res.status(500).json({
-            error: "Não foi possível deletar o link",
-            details: error.message,
-        });
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 };

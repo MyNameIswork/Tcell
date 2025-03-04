@@ -1,6 +1,6 @@
 import mongoose, { Types, Schema, model } from "mongoose";
 
-import { enumCategorie } from "../utils/enumList.ts";
+import { enumCategorie } from "../utils/enumList";
 
 interface IProduct {
     _id: Types.ObjectId;

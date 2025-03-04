@@ -1,9 +1,9 @@
 import { Types } from "mongoose";
 import { z } from "zod";
 import type { Request, Response } from "express";
-import userModel from "../models/userModel.ts";
-import productModel from "../models/productModel.ts";
-import cloudinary from "../config/cloudinary.ts";
+import userModel from "../models/userModel";
+import productModel from "../models/productModel";
+import cloudinary from "../config/cloudinary";
 import multer from "multer";
 
 const storage = multer.memoryStorage(); // Armazena a imagem na memória para upload direto
@@ -48,11 +48,11 @@ export const listProducts = async (
         return res
             .status(200)
             .json({ msg: "Aqui está todos os produtos", list: products });
-    } catch (error: any) {
-        return res.status(500).json({
-            error: "Não foi possível mostrar todos os produtos",
-            details: error.message,
-        });
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 };
 
@@ -271,12 +271,11 @@ export const createProduct = async (
         }
 
         return res.status(201).json({ msg: "Processamento concluído!" });
-    } catch (error: any) {
-        console.error("Erro ao criar o produto:", error);
-        return res.status(500).json({
-            error: "Não foi possível criar o produto",
-            details: error.message,
-        });
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 };
 
@@ -343,11 +342,11 @@ export const alterNameProduct = async (
         );
 
         return res.status(200).json({ msg: "O nome do produto foi alterado" });
-    } catch (error: any) {
-        return res.status(500).json({
-            error: "Não foi possível alterar o nome do produto.",
-            details: error.message,
-        });
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 };
 
@@ -428,10 +427,10 @@ export const deleteProduct = async (
         await productModel.findByIdAndDelete(data.productId);
 
         return res.status(200).json({ msg: "Produto excluído com sucesso!" });
-    } catch (error: any) {
-        return res.status(500).json({
-            error: "Não foi possível deletar esse produto",
-            details: error.message,
-        });
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 };

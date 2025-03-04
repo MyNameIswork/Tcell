@@ -1,8 +1,8 @@
 import { z } from "zod";
 import type { Request, Response } from "express";
-import fileModel from "../models/fileModel.ts";
+import fileModel from "../models/fileModel";
 import { Types } from "mongoose";
-import userModel from "../models/userModel.ts";
+import userModel from "../models/userModel";
 
 export const createFile = async (req: Request, res: Response): Promise<any> => {
     const bodySchema = z.array(
@@ -65,11 +65,11 @@ export const createFile = async (req: Request, res: Response): Promise<any> => {
         }
 
         return res.status(201).json({ msg: "Arquivos criados com sucesso!" });
-    } catch (error) {
-        return res.status(500).json({
-            error: "Não foi possível criar os arquivos",
-            details: error.message,
-        });
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 };
 
@@ -113,10 +113,10 @@ export const deleteFile = async (req: Request, res: Response): Promise<any> => {
         );
         await fileModel.findByIdAndDelete(data.fileId);
         return res.status(200).json({ error: "Arquivo deletado com sucesso!" });
-    } catch (error: any) {
-        return res.status(500).json({
-            error: "Não foi possível deletar o arquivo",
-            details: error.message,
-        });
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 };

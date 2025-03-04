@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createManutence } from "../controller/manutenceController.ts";
+import { createManutence } from "../controller/manutenceController";
 
 const router = Router();
 

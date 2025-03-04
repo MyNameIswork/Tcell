@@ -1,8 +1,8 @@
 import { Types } from "mongoose";
 import type { Request, Response } from "express";
 import { z } from "zod";
-import userModel from "../models/userModel.ts";
-import manutenceModel from "../models/manutenceModel.ts";
+import userModel from "../models/userModel";
+import manutenceModel from "../models/manutenceModel";
 
 /*export const createManutence = async (
     req: Request,
@@ -68,7 +68,6 @@ import manutenceModel from "../models/manutenceModel.ts";
             return res.status(403).json({
                 error: `Esse modelo ${data.models} já foi cadastrado`,
             });
-        }
 
         const newManutence = await manutenceModel.create({
             adminId: data.adminId,
@@ -175,10 +174,10 @@ export const createManutence = async (
         return res.status(201).json({
             msg: `${createdCount} manutenções cadastradas`,
         });
-    } catch (error: any) {
-        return res.status(500).json({
-            error: "Não foi possível criar as manutenções",
-            details: error.message,
-        });
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 };

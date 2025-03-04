@@ -3,7 +3,7 @@ import type { Request, Response } from "express";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import userModel from "../models/userModel.ts";
+import userModel from "../models/userModel";
 import { Types } from "mongoose";
 
 interface IPayload {
@@ -84,11 +84,11 @@ export const registerUser = async (
             .status(201)
             .cookie("access_token", `Bearer ${token}`, cookieOptions)
             .json({ msg: "Conta criada com sucesso!", token });
-    } catch (error: any) {
-        return res.status(500).json({
-            error: "Não foi possível criar uma conta",
-            details: error.message,
-        });
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 };
 
@@ -148,12 +148,11 @@ export const loginUser = async (req: Request, res: Response): Promise<any> => {
             .status(200)
             .cookie("access_token", `Bearer ${token}`, cookieOptions)
             .json({ msg: "Login feito com sucesso!", token });
-    } catch (error: any) {
-        console.error(error.message);
-        return res.status(500).json({
-            error: "Não foi possível fazer login no momento.",
-            details: error.message,
-        });
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 };
 
@@ -196,11 +195,11 @@ export const alterEmail = async (req: Request, res: Response): Promise<any> => {
         return res
             .status(200)
             .json({ msg: "O email foi alterado com sucesso!" });
-    } catch (error: any) {
-        return res.status(500).json({
-            error: "Não foi possível alterar o email",
-            details: error.message,
-        });
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 };
 
@@ -230,10 +229,10 @@ export const deleteUser = async (req: Request, res: Response): Promise<any> => {
 
         await userModel.findByIdAndDelete(adminId);
         return res.status(200).json({ msg: "Conta deletada com sucesso!" });
-    } catch (error: any) {
-        return res.status(500).json({
-            error: "Não foi possível excluir essa conta",
-            details: error.message,
-        });
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 };

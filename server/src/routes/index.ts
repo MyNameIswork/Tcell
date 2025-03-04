@@ -1,10 +1,10 @@
 import { Router } from "express";
 
-import User from "./userRoute.ts";
-import Product from "./productRoute.ts";
-import Manutence from "./manutenceRoute.ts";
-import Link from "./linkRoute.ts";
-import File from "./fileRoute.ts";
+import User from "./userRoute";
+import Product from "./productRoute";
+import Manutence from "./manutenceRoute";
+import Link from "./linkRoute";
+import File from "./fileRoute";
 
 const router = Router();
 

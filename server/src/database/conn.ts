@@ -7,10 +7,11 @@ const conn = async () => {
             dbName: process.env.MONGO_NAME as string,
         });
         console.log("Banco de dados sincronizado com sucesso!");
-    } catch (error) {
-        console.error(
-            `Não foi possível conectar com o banco de dados. \nError: ${error.message}`
-        );
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { details: error.message };
+        }
+        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
     }
 };
 
