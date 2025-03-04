@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import axios from "axios";
 import { useSnackbar } from "notistack";
 import { FaEyeSlash, FaEye, FaLongArrowAltLeft } from "react-icons/fa";
+import api from "../../api/api";
 
 export default function Register() {
   const { enqueueSnackbar } = useSnackbar();
@@ -20,13 +20,9 @@ export default function Register() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      const response = await axios.post(
-        "http://localhost:3000/api/v1/user/register",
-        formData,
-        {
-          withCredentials: true,
-        }
-      );
+      const response = await api.post("/api/v1/user/register", formData, {
+        withCredentials: true,
+      });
       const token = response.data.token;
       if (token) {
         localStorage.setItem("token", token);

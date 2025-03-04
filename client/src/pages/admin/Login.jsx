@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import axios from "axios";
 import { useState } from "react";
 import { FaEyeSlash, FaEye, FaLongArrowAltLeft } from "react-icons/fa";
 import { useSnackbar } from "notistack";
 import Whatsapp from "../../components/Whatsapp";
+import api from "../../api/api";
 
 export default function Login() {
   const { enqueueSnackbar } = useSnackbar();
@@ -20,13 +20,9 @@ export default function Login() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      const response = await axios.post(
-        "http://localhost:3000/api/v1/user/login",
-        formData,
-        {
-          withCredentials: true,
-        }
-      );
+      const response = await api.post("/api/v1/user/login", formData, {
+        withCredentials: true,
+      });
       const token = response.data.token;
       if (token) {
         localStorage.setItem("token", token);
