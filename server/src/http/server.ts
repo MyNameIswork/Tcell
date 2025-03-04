@@ -10,7 +10,7 @@ import bodyParser from "body-parser";
 const serverHTTP = createServer(app);
 import cors from "cors";
 import { corsConfig } from "../config/corsConfig.js";
-
+console.log("CORS Config:", corsConfig);
 app.use(cors(corsConfig));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
