@@ -5,38 +5,46 @@ import CategoryBanner from "../components/CategoryBanner";
 import Whatsapp from "../components/Whatsapp";
 import { useEffect, useState } from "react";
 
-const bannerOne = [
-  {
-    photo: "../src/assets/img/Banner-servicos.jpg",
-    link: "https://images.pexels.com/photos/19165530/pexels-photo-19165530/free-photo-of-panorama-vista-paisagem-verao.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-  },
-  {
-    photo: "../src/assets/img/Point-Mini-Cupom.jpg",
-    link: "https://images.pexels.com/photos/29078770/pexels-photo-29078770/free-photo-of-caminhante-na-dramatica-paisagem-de-trentino-alto-adige.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-  },
-  {
-    photo: "../src/assets/img/Banner-servicos-1.jpg",
-    link: "https://swiperjs.com/get-started",
-  },
-];
+import BannerOne from "../assets/img/Banner-servicos.jpg";
+import BannerTwo from "../assets/img/Point-Mini-Cupom.jpg";
+import BannerThree from "../assets/img/Banner-servicos-1.jpg";
 
-const bannerTwo = [
-  {
-    photo: "../src/assets/img/Banner-8.jpg",
-    link: "https://images.pexels.com/photos/461956/pexels-photo-461956.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-  },
-  {
-    photo: "../src/assets/img/banner-16.jpg",
-    link: "https://images.pexels.com/photos/1131407/pexels-photo-1131407.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-  },
-  {
-    photo: "../src/assets/img/Banner-servicos-1.jpg",
-    link: "https://images.pexels.com/photos/13370710/pexels-photo-13370710.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-  },
-];
+import ImageBannerOne from "../assets/img/Banner-8.jpg";
+import ImageBannerTwo from "../assets/img/banner-16.jpg";
+import ImageBannerThree from "../assets/img/Banner-servicos-1.jpg";
 
 export default function Home() {
   const [products, setProducts] = useState([]);
+
+  const bannerOne = [
+    {
+      photo: BannerOne,
+      link: "https://images.pexels.com/photos/19165530/pexels-photo-19165530/free-photo-of-panorama-vista-paisagem-verao.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    },
+    {
+      photo: BannerTwo,
+      link: "https://images.pexels.com/photos/29078770/pexels-photo-29078770/free-photo-of-caminhante-na-dramatica-paisagem-de-trentino-alto-adige.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    },
+    {
+      photo: BannerThree,
+      link: "https://swiperjs.com/get-started",
+    },
+  ];
+
+  const bannerTwo = [
+    {
+      photo: ImageBannerOne,
+      link: "https://images.pexels.com/photos/461956/pexels-photo-461956.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    },
+    {
+      photo: ImageBannerTwo,
+      link: "https://images.pexels.com/photos/1131407/pexels-photo-1131407.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    },
+    {
+      photo: ImageBannerThree,
+      link: "https://images.pexels.com/photos/13370710/pexels-photo-13370710.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    },
+  ];
 
   useEffect(() => {
     handleDataProduct();

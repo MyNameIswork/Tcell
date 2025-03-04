@@ -1,6 +1,6 @@
 import Store from "../assets/img/storeBanner.jpeg";
 import Digitais from "../assets/img/produtos-digitais.png";
-const categorieManutence = "../src/assets/img/Manutence.webp";
+import CategorieManutence from "../assets/img/Manutence.webp";
 import Assinatura from "../assets/img/assinatura_de_tv.jpg";
 import ArquivosLinks from "../assets/img/files_and_links.webp";
 export default function CategoryBanner() {
@@ -61,7 +61,7 @@ export default function CategoryBanner() {
             </div>
           </div>
           <div className="md:w-full md:h-1/2 aspect-video rounded-2xl overflow-hidden flex justify-start items-center border border-zinc-200">
-            <img className="h-full" src={categorieManutence} alt="" />
+            <img className="h-full" src={CategorieManutence} alt="" />
             <div className="bg-black flex-grow flex h-full justify-center items-center gap-1 flex-col md:py-3 md:px-2 p-2">
               <h2 className="font-bold text-2xl text-white text-center">
                 Reparo de Eletrônicos
