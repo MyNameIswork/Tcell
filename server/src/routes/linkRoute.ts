@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createLink, deleteLink } from "../controller/linkController";
+import { createLink, deleteLink } from "../controller/linkController.js";
 
 const router = Router();
 

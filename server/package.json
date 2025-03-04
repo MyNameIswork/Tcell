@@ -1,14 +1,14 @@
 {
     "name": "server",
     "version": "1.0.0",
-    "main": "./src/http/server.ts",
+    "main": "dist/src/http/server.js",
     "license": "MIT",
     "private": true,
     "type": "module",
     "scripts": {
         "build": "tsc",
-        "dev": "tsx --watch ./",
-        "start": "node --watch ./dist/http/server.js"
+        "dev": "tsx --watch ./src/http/server.ts",
+        "start": "node --watch ./dist/src/http/server.js"
     },
     "dependencies": {
         "@types/body-parser": "^1.19.5",

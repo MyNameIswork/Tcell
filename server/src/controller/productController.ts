@@ -1,9 +1,9 @@
 import { Types } from "mongoose";
 import { z } from "zod";
 import type { Request, Response } from "express";
-import userModel from "../models/userModel";
-import productModel from "../models/productModel";
-import cloudinary from "../config/cloudinary";
+import userModel from "../models/userModel.js";
+import productModel from "../models/productModel.js";
+import cloudinary from "../config/cloudinary.js";
 import multer from "multer";
 
 const storage = multer.memoryStorage(); // Armazena a imagem na memória para upload direto

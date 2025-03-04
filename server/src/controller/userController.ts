@@ -3,7 +3,7 @@ import type { Request, Response } from "express";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import userModel from "../models/userModel";
+import userModel from "../models/userModel.js";
 import { Types } from "mongoose";
 
 interface IPayload {

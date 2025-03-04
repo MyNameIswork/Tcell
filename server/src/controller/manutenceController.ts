@@ -1,8 +1,8 @@
 import { Types } from "mongoose";
 import type { Request, Response } from "express";
 import { z } from "zod";
-import userModel from "../models/userModel";
-import manutenceModel from "../models/manutenceModel";
+import userModel from "../models/userModel.js";
+import manutenceModel from "../models/manutenceModel.js";
 
 /*export const createManutence = async (
     req: Request,

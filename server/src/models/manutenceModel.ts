@@ -1,6 +1,6 @@
 import mongoose, { Schema, model, Types } from "mongoose";
 
-import { enumManutence, enumManutenceBrand } from "../utils/enumList";
+import { enumManutence, enumManutenceBrand } from "../utils/enumList.js";
 
 interface IManutence {
     _id: Types.ObjectId;

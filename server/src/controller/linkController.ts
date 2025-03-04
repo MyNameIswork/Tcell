@@ -1,8 +1,8 @@
 import { z } from "zod";
 import type { Request, Response } from "express";
-import linkModel from "../models/linkModel";
+import linkModel from "../models/linkModel.js";
 import { Types } from "mongoose";
-import userModel from "../models/userModel";
+import userModel from "../models/userModel.js";
 
 export const createLink = async (req: Request, res: Response): Promise<any> => {
     const bodySchema = z.array(

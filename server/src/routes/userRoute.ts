@@ -4,7 +4,7 @@ import {
     loginUser,
     alterEmail,
     deleteUser,
-} from "../controller/userController";
+} from "../controller/userController.js";
 
 const router = Router();
 

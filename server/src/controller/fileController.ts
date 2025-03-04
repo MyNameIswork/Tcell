@@ -1,8 +1,8 @@
 import { z } from "zod";
 import type { Request, Response } from "express";
-import fileModel from "../models/fileModel";
+import fileModel from "../models/fileModel.js";
 import { Types } from "mongoose";
-import userModel from "../models/userModel";
+import userModel from "../models/userModel.js";
 
 export const createFile = async (req: Request, res: Response): Promise<any> => {
     const bodySchema = z.array(

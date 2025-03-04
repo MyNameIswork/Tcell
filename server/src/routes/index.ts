@@ -1,10 +1,10 @@
 import { Router } from "express";
 
-import User from "./userRoute";
-import Product from "./productRoute";
-import Manutence from "./manutenceRoute";
-import Link from "./linkRoute";
-import File from "./fileRoute";
+import User from "./userRoute.js";
+import Product from "./productRoute.js";
+import Manutence from "./manutenceRoute.js";
+import Link from "./linkRoute.js";
+import File from "./fileRoute.js";
 
 const router = Router();
 

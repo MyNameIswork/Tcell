@@ -3,9 +3,9 @@ import {
     listProducts,
     createProduct,
     deleteProduct,
-} from "../controller/productController";
+} from "../controller/productController.js";
 
-import upload from "../config/multerConfig";
+import upload from "../config/multerConfig.js";
 
 const router = Router();
 

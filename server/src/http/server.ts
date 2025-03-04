@@ -4,12 +4,12 @@ import type { NextFunction, Request } from "express";
 const app = express();
 
 import { createServer } from "node:http";
-import conn from "../database/conn";
-import router from "../routes/index";
+import conn from "../database/conn.js";
+import router from "../routes/index.js";
 import bodyParser from "body-parser";
 const serverHTTP = createServer(app);
 import cors from "cors";
-import { corsConfig } from "../config/corsConfig";
+import { corsConfig } from "../config/corsConfig.js";
 
 app.use(cors(corsConfig));
 app.use(bodyParser.json());
