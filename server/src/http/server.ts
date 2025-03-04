@@ -21,7 +21,7 @@ app.use("/", (req: Request, _, next: NextFunction) => {
 });
 app.use("/api/v1", router);
 
-const port = process.env.PORT as string;
+const port = (process.env.PORT as string) || 8080;
 
 serverHTTP.listen(port, async () => {
     try {
