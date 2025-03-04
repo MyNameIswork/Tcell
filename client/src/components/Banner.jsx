@@ -3,8 +3,6 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/autoplay";
-
-// Importando os módulos corretamente
 import { Autoplay, Navigation } from "swiper/modules";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
@@ -14,9 +12,7 @@ export default function Banner({ images }) {
   const [isSingleImage, setIsSingleImage] = useState(false);
 
   useEffect(() => {
-    if (images.length === 1) {
-      setIsSingleImage(true);
-    }
+    setIsSingleImage(images.length <= 1); // Define como true se houver 0 ou 1 imagem
   }, [images]);
 
   return (
@@ -29,12 +25,12 @@ export default function Banner({ images }) {
             delay: 8000,
             disableOnInteraction: false,
           }}
-          loop={true}
+          loop={!isSingleImage} // Desativa o loop se houver 0 ou 1 imagem
           spaceBetween={0}
           slidesPerView={1}
-          onMouseEnter={() => swiperRef.current.swiper.autoplay.stop()}
-          onMouseLeave={() => swiperRef.current.swiper.autoplay.start()}
-          navigation={!isSingleImage}
+          onMouseEnter={() => swiperRef.current?.swiper?.autoplay.stop()}
+          onMouseLeave={() => swiperRef.current?.swiper?.autoplay.start()}
+          navigation={!isSingleImage} // Já estava correto
         >
           {images.map((image, index) => (
             <SwiperSlide key={index}>
