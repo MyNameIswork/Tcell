@@ -7,9 +7,9 @@ interface IProduct {
     adminId: Types.ObjectId;
     product: string;
     photos: string[];
-    description: string;
+    description?: string;
     mode: string;
-    categorie: string;
+    categorie: string[];
     price: number;
     stock: number;
     blocked: boolean;
@@ -31,8 +31,8 @@ const productSchema = new Schema<IProduct>(
         },
         photos: [
             {
-                type: String,
-                required: true,
+                type: [String],
+                maxLength: 3,
             },
         ],
         description: {
@@ -45,7 +45,7 @@ const productSchema = new Schema<IProduct>(
             required: true,
         },
         categorie: {
-            type: String,
+            type: [String],
             enum: enumCategorie,
             required: true,
         },
@@ -55,7 +55,7 @@ const productSchema = new Schema<IProduct>(
         },
         stock: {
             type: Number,
-            default: 0,
+            default: 1,
         },
         blocked: {
             type: Boolean,

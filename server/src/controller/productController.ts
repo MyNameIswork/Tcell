@@ -28,26 +28,7 @@ export const listProducts = async (
     req: Request,
     res: Response
 ): Promise<any> => {
-    const bodySchema = z.object({
-        adminId: z.coerce
-            .string()
-            .refine((val) => Types.ObjectId.isValid(val), {
-                message: "Id inválido",
-            }),
-    });
-    const bodyValidation = bodySchema.safeParse(req.body);
-    if (!bodyValidation.success) {
-        return res.status(400).json({ error: "Dados inválidos" });
-    }
-    const { adminId } = bodyValidation.data;
     try {
-        const isAdmin = await userModel.findById(adminId);
-        if (!isAdmin || isAdmin.role !== "admin") {
-            return res
-                .status(400)
-                .json({ error: "Não foi possível prosseguir" });
-        }
-
         const countProducts = await productModel.countDocuments();
         if (countProducts < 1) {
             return res
@@ -192,9 +173,13 @@ export const createProduct = async (
                 .max(350, { message: "A descrição está grande demais" })
                 .optional(),
             mode: z.coerce.string(),
-            categorie: z.coerce.string(),
+            categorie: z.coerce
+                .string()
+                .array()
+                .min(1, { message: "Informe pelo menos 1 categoria" })
+                .max(3, { message: "O limite é 3 categorias por produto" }),
             price: z.coerce.number(),
-            stock: z.coerce.number().default(0).optional(),
+            stock: z.coerce.number().default(1).optional(),
         })
     );
 
@@ -207,11 +192,11 @@ export const createProduct = async (
     }
 
     // Verificação de arquivos de imagem
-    if (!req.files || !(req.files as Express.Multer.File[]).length) {
+    /*if (!req.files || !(req.files as Express.Multer.File[]).length) {
         return res
             .status(400)
             .json({ error: "É necessário enviar pelo menos uma imagem" });
-    }
+    }*/
 
     const bodyData = bodyValidation.data;
 
@@ -236,35 +221,53 @@ export const createProduct = async (
                 continue; // Evita erro, mas não interrompe o loop
             }
 
-            // Upload das imagens para o Cloudinary usando upload_stream
-            const imageFiles = req.files as Express.Multer.File[];
-            const uploadedImages = await Promise.all(
-                imageFiles.map(async (file) => {
-                    try {
-                        return await streamUpload(file.buffer, "products");
-                    } catch (error) {
-                        console.error("Erro ao fazer upload da imagem:", error);
-                        return null; // Evita falha completa caso uma imagem falhe
-                    }
-                })
-            );
+            if (!req.files || !(req.files as Express.Multer.File[]).length) {
+                const newProduct = await productModel.create({
+                    ...data,
+                    photos: "https://res.cloudinary.com/dl2ss9ya0/image/upload/v1741048415/products/pzwert9hiwwgf744anna.webp",
+                });
+                await userModel.findByIdAndUpdate(
+                    data.adminId,
+                    {
+                        $addToSet: { productId: newProduct._id },
+                    },
+                    { new: true }
+                );
+            } else {
+                // Upload das imagens para o Cloudinary usando upload_stream
+                const imageFiles = req.files as Express.Multer.File[];
+                const uploadedImages = await Promise.all(
+                    imageFiles.map(async (file) => {
+                        try {
+                            return await streamUpload(file.buffer, "products");
+                        } catch (error) {
+                            console.error(
+                                "Erro ao fazer upload da imagem:",
+                                error
+                            );
+                            return null; // Evita falha completa caso uma imagem falhe
+                        }
+                    })
+                );
 
-            // Filtrando imagens com erro no upload
-            const validImages = uploadedImages.filter((url) => url !== null);
+                // Filtrando imagens com erro no upload
+                const validImages = uploadedImages.filter(
+                    (url) => url !== null
+                );
 
-            // Criando o produto no banco de dados
-            const newProduct = await productModel.create({
-                ...data,
-                photos: validImages,
-            });
-
-            await userModel.findByIdAndUpdate(
-                data.adminId,
-                {
-                    $addToSet: { productId: newProduct._id },
-                },
-                { new: true }
-            );
+                // Criando o produto no banco de dados
+                const newProduct = await productModel.create({
+                    ...data,
+                    photos: validImages,
+                });
+                await userModel.findByIdAndUpdate(
+                    data.adminId,
+                    {
+                        $addToSet: { productId: newProduct._id },
+                    },
+                    { new: true }
+                );
+            }
         }
 
         return res.status(201).json({ msg: "Processamento concluído!" });

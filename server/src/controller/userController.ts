@@ -92,6 +92,71 @@ export const registerUser = async (
     }
 };
 
+export const loginUser = async (req: Request, res: Response): Promise<any> => {
+    const bodySchema = z.object({
+        email: z.coerce.string().email({ message: "Digite um email válido" }),
+        password: z.coerce
+            .string()
+            .min(6, { message: "A senha é curta demais" })
+            .max(16, { message: "A senha é grande demais" }),
+    });
+    const bodyValidation = bodySchema.safeParse(req.body);
+    if (!bodyValidation.success) {
+        return res.status(400).json({
+            error: "Dados inválidos",
+            details: bodyValidation.error.errors,
+        });
+    }
+    const { ...data } = bodyValidation.data;
+    try {
+        const newEmail = await userModel.findOne({ email: data.email });
+        if (!newEmail) {
+            return res
+                .status(400)
+                .json({ error: "Não foi possível fazer login" });
+        }
+
+        const verifyPassword = await bcrypt.compare(
+            data.password,
+            newEmail.password
+        );
+        if (!verifyPassword) {
+            return res
+                .status(403)
+                .json({ error: "Não foi possível fazer login" });
+        }
+
+        const payload = {
+            _id: newEmail._id,
+            email: newEmail.email,
+            role: newEmail.role,
+        };
+
+        const token = jwt.sign(payload, process.env.JWT_SECRET as string, {
+            expiresIn: "7d",
+        });
+
+        const sevenDays = 1000 * 60 * 60 * 24 * 7;
+
+        const cookieOptions = {
+            httpOnly: true,
+            maxAge: sevenDays,
+            secure: false,
+        };
+        console.log("Login feito com sucesso!");
+        return res
+            .status(200)
+            .cookie("access_token", `Bearer ${token}`, cookieOptions)
+            .json({ msg: "Login feito com sucesso!", token });
+    } catch (error: any) {
+        console.error(error.message);
+        return res.status(500).json({
+            error: "Não foi possível fazer login no momento.",
+            details: error.message,
+        });
+    }
+};
+
 export const alterEmail = async (req: Request, res: Response): Promise<any> => {
     const bodySchema = z.object({
         email: z.coerce.string().email({ message: "Digite um email válido" }),

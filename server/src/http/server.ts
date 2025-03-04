@@ -8,9 +8,12 @@ import conn from "../database/conn.ts";
 import router from "../routes/index.ts";
 import bodyParser from "body-parser";
 const serverHTTP = createServer(app);
+import cors from "cors";
+import { corsConfig } from "../config/corsConfig.ts";
 
+app.use(cors(corsConfig));
 app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: false }));
+app.use(bodyParser.urlencoded({ extended: true }));
 app.disable("x-powered-by");
 app.use("/", (req: Request, _, next: NextFunction) => {
     console.log(`Method: ${req.method} | Path: ${req.path}`);

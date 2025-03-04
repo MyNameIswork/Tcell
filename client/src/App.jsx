@@ -4,6 +4,10 @@ import About from "./pages/About";
 import Store from "./pages/Store";
 import EmptyPage from "./pages/EmptyPage";
 import Nav from "./components/Nav";
+import NavAdmin from "./components/admin/NavAdmin";
+import Dashboard from "./pages/admin/Dashboard";
+import Login from "./pages/admin/Login";
+import Manutence from "./pages/Manutence";
 export default function App() {
   return (
     <BrowserRouter>
@@ -12,6 +16,14 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="/sobre" element={<About />} />
           <Route path="/loja" element={<Store />} />
+          <Route path="/programas-links" element={<Store />} />
+          <Route path="/assinatura-de-tv" element={<Store />} />
+          <Route path="/reparo" element={<Manutence />} />
+          <Route path="*" element={<EmptyPage />} />
+        </Route>
+        <Route path="/wandesson" element={<NavAdmin />}>
+          <Route index element={<Dashboard />} />
+          <Route path="/wandesson/acessar" element={<Login />} />
           <Route path="*" element={<EmptyPage />} />
         </Route>
       </Routes>
