@@ -1,14 +1,6 @@
-import mongoose, { Schema, model, Types } from "mongoose";
+import mongoose, { Schema, model } from "mongoose";
 
-interface IFile {
-    _id: Types.ObjectId;
-    adminId: Types.ObjectId;
-    device: string;
-    name: string;
-    link: string;
-}
-
-const fileSchema = new Schema<IFile>(
+const fileSchema = new Schema(
     {
         adminId: {
             type: mongoose.Schema.Types.ObjectId,
@@ -33,6 +25,6 @@ const fileSchema = new Schema<IFile>(
     { timestamps: true }
 );
 
-const fileModel = model<IFile>("files", fileSchema);
+const fileModel = model("files", fileSchema);
 
 export default fileModel;

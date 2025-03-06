@@ -1,6 +1,5 @@
 import "dotenv/config";
 import express from "express";
-import type { NextFunction, Request } from "express";
 const app = express();
 
 import { createServer } from "node:http";
@@ -15,22 +14,19 @@ app.use(cors(corsConfig));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.disable("x-powered-by");
-app.use("/", (req: Request, _, next: NextFunction) => {
+app.use("/", (req, _, next) => {
     console.log(`Method: ${req.method} | Path: ${req.path}`);
     next();
 });
 app.use("/api/v1", router);
 
-const port = (process.env.PORT as string) || 8080;
+const port = process.env.PORT || 8080;
 
 serverHTTP.listen(port, async () => {
     try {
         console.log(`Servidor rodando na porta ${port}`);
         await conn();
-    } catch (error: unknown) {
-        if (error instanceof Error) {
-            return { details: error.message };
-        }
-        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
+    } catch (error) {
+        console.error(`Não foi possível iniciar o servidor. \nError: ${error}`);
     }
 });

@@ -1,12 +1,6 @@
-import { Schema, model, Types } from "mongoose";
+import { Schema, model } from "mongoose";
 
-interface ILink {
-    _id: Types.ObjectId;
-    name: string;
-    link: string;
-}
-
-const linkSchema = new Schema<ILink>(
+const linkSchema = new Schema(
     {
         name: {
             type: String,
@@ -22,6 +16,6 @@ const linkSchema = new Schema<ILink>(
     { timestamps: true }
 );
 
-const linkModel = model<ILink>("links", linkSchema);
+const linkModel = model("links", linkSchema);
 
 export default linkModel;

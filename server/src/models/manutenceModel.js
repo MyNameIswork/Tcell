@@ -1,18 +1,8 @@
-import mongoose, { Schema, model, Types } from "mongoose";
+import mongoose, { Schema, model } from "mongoose";
 
 import { enumManutence, enumManutenceBrand } from "../utils/enumList.js";
 
-interface IManutence {
-    _id: Types.ObjectId;
-    adminId: Types.ObjectId;
-    manutence: string;
-    brand: string;
-    models: { model: string; price: number }[]; // Alterando para um array de objetos
-    createdAt: Date;
-    updatedAt: Date;
-}
-
-const manutenceSchema = new Schema<IManutence>(
+const manutenceSchema = new Schema(
     {
         adminId: {
             type: mongoose.Schema.Types.ObjectId,
@@ -42,6 +32,6 @@ const manutenceSchema = new Schema<IManutence>(
     { timestamps: true }
 );
 
-const manutenceModel = model<IManutence>("manutences", manutenceSchema);
+const manutenceModel = model("manutences", manutenceSchema);
 
 export default manutenceModel;

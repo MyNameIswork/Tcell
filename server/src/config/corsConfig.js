@@ -1,5 +1,5 @@
 import "dotenv/config";
-console.log("Front-end: ", process.env.FRONT_URL as string);
+console.log("Front-end: ", process.env.FRONT_UR);
 export const corsConfig = {
     origin: "*",
     credentials: true,

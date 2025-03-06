@@ -1,13 +1,12 @@
 import { Types } from "mongoose";
-import type { Request, Response } from "express";
 import { z } from "zod";
 import userModel from "../models/userModel.js";
 import manutenceModel from "../models/manutenceModel.js";
 
 /*export const createManutence = async (
-    req: Request,
-    res: Response
-): Promise<any> => {
+    req,
+    res
+) => {
     const bodySchema = z.array(
         z.object({
             adminId: z.coerce
@@ -96,10 +95,7 @@ import manutenceModel from "../models/manutenceModel.js";
     }
 };*/
 
-export const createManutence = async (
-    req: Request,
-    res: Response
-): Promise<any> => {
+export const createManutence = async (req, res) => {
     const bodySchema = z.array(
         z.object({
             adminId: z.coerce
@@ -174,10 +170,9 @@ export const createManutence = async (
         return res.status(201).json({
             msg: `${createdCount} manutenções cadastradas`,
         });
-    } catch (error: unknown) {
-        if (error instanceof Error) {
-            return { details: error.message };
-        }
-        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
+    } catch (error) {
+        return res
+            .status(500)
+            .json({ error: "Error 500", details: error.message });
     }
 };

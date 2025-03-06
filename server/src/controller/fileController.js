@@ -1,10 +1,9 @@
 import { z } from "zod";
-import type { Request, Response } from "express";
 import fileModel from "../models/fileModel.js";
 import { Types } from "mongoose";
 import userModel from "../models/userModel.js";
 
-export const createFile = async (req: Request, res: Response): Promise<any> => {
+export const createFile = async (req, res) => {
     const bodySchema = z.array(
         z.object({
             adminId: z.coerce
@@ -65,15 +64,14 @@ export const createFile = async (req: Request, res: Response): Promise<any> => {
         }
 
         return res.status(201).json({ msg: "Arquivos criados com sucesso!" });
-    } catch (error: unknown) {
-        if (error instanceof Error) {
-            return { details: error.message };
-        }
-        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
+    } catch (error) {
+        return res
+            .status(500)
+            .json({ error: "Error 500", details: "Erro desconhecido" });
     }
 };
 
-export const deleteFile = async (req: Request, res: Response): Promise<any> => {
+export const deleteFile = async (req, res) => {
     const bodySchema = z.object({
         adminId: z.coerce
             .string()
@@ -113,10 +111,9 @@ export const deleteFile = async (req: Request, res: Response): Promise<any> => {
         );
         await fileModel.findByIdAndDelete(data.fileId);
         return res.status(200).json({ error: "Arquivo deletado com sucesso!" });
-    } catch (error: unknown) {
-        if (error instanceof Error) {
-            return { details: error.message };
-        }
-        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
+    } catch (error) {
+        return res
+            .status(500)
+            .json({ error: "Error 500", details: "Erro desconhecido" });
     }
 };

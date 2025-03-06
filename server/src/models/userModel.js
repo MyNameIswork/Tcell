@@ -1,21 +1,6 @@
-import mongoose, { Schema, model, Types } from "mongoose";
+import mongoose, { Schema, model } from "mongoose";
 
-interface IUser {
-    _id: Types.ObjectId;
-    productId: Types.ObjectId[];
-    manutenceId: Types.ObjectId[];
-    fileId: Types.ObjectId[];
-    linkId: Types.ObjectId[];
-    username: string;
-    email: string;
-    password: string;
-    role: string;
-    blocked: boolean;
-    createdAt: Date;
-    updatedAt: Date;
-}
-
-const userSchema = new Schema<IUser>(
+const userSchema = new Schema()(
     {
         productId: [
             {
@@ -67,6 +52,6 @@ const userSchema = new Schema<IUser>(
     { timestamps: true }
 );
 
-const userModel = model<IUser>("users", userSchema);
+const userModel = model("users", userSchema);
 
 export default userModel;

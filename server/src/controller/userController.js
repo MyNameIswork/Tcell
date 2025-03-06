@@ -1,27 +1,11 @@
 import "dotenv/config";
-import type { Request, Response } from "express";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import userModel from "../models/userModel.js";
 import { Types } from "mongoose";
 
-interface IPayload {
-    _id: Types.ObjectId;
-    email: string;
-    role: string;
-}
-
-interface ICookieOptions {
-    httpOnly: boolean;
-    maxAge: number;
-    secure: boolean;
-}
-
-export const registerUser = async (
-    req: Request,
-    res: Response
-): Promise<any> => {
+export const registerUser = async (req, res) => {
     const bodySchema = z.object({
         username: z.coerce.string().min(3, {
             message: "É necessário que o nome tenha pelo menos 3 caracteres",
@@ -62,19 +46,19 @@ export const registerUser = async (
             password: createPasswordWithHash,
         });
 
-        const payload: IPayload = {
+        const payload = {
             _id: newUser._id,
             email: newUser.email,
             role: newUser.role,
         };
 
-        const token = jwt.sign(payload, process.env.JWT_SECRET as string, {
+        const token = jwt.sign(payload, process.env.JWT_SECRET, {
             expiresIn: "7d",
         });
 
-        const sevenDays: number = 1000 * 60 * 60 * 24 * 7;
+        const sevenDays = 1000 * 60 * 60 * 24 * 7;
 
-        const cookieOptions: ICookieOptions = {
+        const cookieOptions = {
             httpOnly: true,
             maxAge: sevenDays,
             secure: false,
@@ -84,15 +68,14 @@ export const registerUser = async (
             .status(201)
             .cookie("access_token", `Bearer ${token}`, cookieOptions)
             .json({ msg: "Conta criada com sucesso!", token });
-    } catch (error: unknown) {
-        if (error instanceof Error) {
-            return { details: error.message };
-        }
-        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
+    } catch (error) {
+        return res
+            .status(500)
+            .json({ error: "Error 500", details: error.message });
     }
 };
 
-export const loginUser = async (req: Request, res: Response): Promise<any> => {
+export const loginUser = async (req, res) => {
     const bodySchema = z.object({
         email: z.coerce.string().email({ message: "Digite um email válido" }),
         password: z.coerce
@@ -132,7 +115,7 @@ export const loginUser = async (req: Request, res: Response): Promise<any> => {
             role: newEmail.role,
         };
 
-        const token = jwt.sign(payload, process.env.JWT_SECRET as string, {
+        const token = jwt.sign(payload, process.env.JWT_SECRET, {
             expiresIn: "7d",
         });
 
@@ -148,15 +131,14 @@ export const loginUser = async (req: Request, res: Response): Promise<any> => {
             .status(200)
             .cookie("access_token", `Bearer ${token}`, cookieOptions)
             .json({ msg: "Login feito com sucesso!", token });
-    } catch (error: unknown) {
-        if (error instanceof Error) {
-            return { details: error.message };
-        }
-        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
+    } catch (error) {
+        return res
+            .status(500)
+            .json({ error: "Error 500", details: error.message });
     }
 };
 
-export const alterEmail = async (req: Request, res: Response): Promise<any> => {
+export const alterEmail = async (req, res) => {
     const bodySchema = z.object({
         email: z.coerce.string().email({ message: "Digite um email válido" }),
         newEmail: z.coerce
@@ -195,15 +177,14 @@ export const alterEmail = async (req: Request, res: Response): Promise<any> => {
         return res
             .status(200)
             .json({ msg: "O email foi alterado com sucesso!" });
-    } catch (error: unknown) {
-        if (error instanceof Error) {
-            return { details: error.message };
-        }
-        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
+    } catch (error) {
+        return res
+            .status(500)
+            .json({ error: "Error 500", details: error.message });
     }
 };
 
-export const deleteUser = async (req: Request, res: Response): Promise<any> => {
+export const deleteUser = async (req, res) => {
     const querySchema = z.object({
         adminId: z.coerce
             .string()
@@ -229,10 +210,9 @@ export const deleteUser = async (req: Request, res: Response): Promise<any> => {
 
         await userModel.findByIdAndDelete(adminId);
         return res.status(200).json({ msg: "Conta deletada com sucesso!" });
-    } catch (error: unknown) {
-        if (error instanceof Error) {
-            return { details: error.message };
-        }
-        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
+    } catch (error) {
+        return res
+            .status(500)
+            .json({ error: "Error 500", details: error.message });
     }
 };

@@ -1,23 +1,8 @@
-import mongoose, { Types, Schema, model } from "mongoose";
+import mongoose, { Schema, model } from "mongoose";
 
 import { enumCategorie } from "../utils/enumList.js";
 
-interface IProduct {
-    _id: Types.ObjectId;
-    adminId: Types.ObjectId;
-    product: string;
-    photos: string[];
-    description?: string;
-    mode: string;
-    categorie: string[];
-    price: number;
-    stock: number;
-    blocked: boolean;
-    createdAt: Date;
-    updatedAt: Date;
-}
-
-const productSchema = new Schema<IProduct>(
+const productSchema = new Schema(
     {
         adminId: {
             type: mongoose.Schema.Types.ObjectId,
@@ -65,6 +50,6 @@ const productSchema = new Schema<IProduct>(
     { timestamps: true }
 );
 
-const productModel = model<IProduct>("products", productSchema);
+const productModel = model("products", productSchema);
 
 export default productModel;

@@ -1,6 +1,5 @@
 import { Types } from "mongoose";
 import { z } from "zod";
-import type { Request, Response } from "express";
 import userModel from "../models/userModel.js";
 import productModel from "../models/productModel.js";
 import cloudinary from "../config/cloudinary.js";
@@ -11,7 +10,7 @@ const storage = multer.memoryStorage(); // Armazena a imagem na memória para up
 const upload = multer({ storage });
 
 // Função para upload de imagens usando stream
-const streamUpload = (buffer: Buffer, folder: string) => {
+const streamUpload = (buffer, folder) => {
     return new Promise((resolve, reject) => {
         const uploadStream = cloudinary.uploader.upload_stream(
             { folder, resource_type: "image" },
@@ -24,10 +23,7 @@ const streamUpload = (buffer: Buffer, folder: string) => {
     });
 };
 
-export const listProducts = async (
-    req: Request,
-    res: Response
-): Promise<any> => {
+export const listProducts = async (req, res) => {
     try {
         const countProducts = await productModel.countDocuments();
         if (countProducts < 1) {
@@ -48,18 +44,17 @@ export const listProducts = async (
         return res
             .status(200)
             .json({ msg: "Aqui está todos os produtos", list: products });
-    } catch (error: unknown) {
-        if (error instanceof Error) {
-            return { details: error.message };
-        }
-        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
+    } catch (error) {
+        return res
+            .status(500)
+            .json({ error: "Error 500", details: error.message });
     }
 };
 
 /*export const createProduct = async (
-    req: Request,
-    res: Response
-): Promise<any> => {
+    req,
+    res
+) => {
     // Validação do body (dados do produto)
     const bodySchema = z.array(
         z.object({
@@ -155,10 +150,7 @@ export const listProducts = async (
     }
 };*/
 
-export const createProduct = async (
-    req: Request,
-    res: Response
-): Promise<any> => {
+export const createProduct = async (req, res) => {
     // Validação do body (dados do produto)
     const bodySchema = z.array(
         z.object({
@@ -221,7 +213,7 @@ export const createProduct = async (
                 continue; // Evita erro, mas não interrompe o loop
             }
 
-            if (!req.files || !(req.files as Express.Multer.File[]).length) {
+            if (!req.files || !req.files.length) {
                 const newProduct = await productModel.create({
                     ...data,
                     photos: "https://res.cloudinary.com/dl2ss9ya0/image/upload/v1741048415/products/pzwert9hiwwgf744anna.webp",
@@ -235,7 +227,7 @@ export const createProduct = async (
                 );
             } else {
                 // Upload das imagens para o Cloudinary usando upload_stream
-                const imageFiles = req.files as Express.Multer.File[];
+                const imageFiles = req.files;
                 const uploadedImages = await Promise.all(
                     imageFiles.map(async (file) => {
                         try {
@@ -271,18 +263,14 @@ export const createProduct = async (
         }
 
         return res.status(201).json({ msg: "Processamento concluído!" });
-    } catch (error: unknown) {
-        if (error instanceof Error) {
-            return { details: error.message };
-        }
-        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
+    } catch (error) {
+        return res
+            .status(500)
+            .json({ error: "Error 500", details: error.message });
     }
 };
 
-export const alterNameProduct = async (
-    req: Request,
-    res: Response
-): Promise<any> => {
+export const alterNameProduct = async (req, res) => {
     const bodySchema = z.object({
         adminId: z.coerce
             .string()
@@ -342,18 +330,14 @@ export const alterNameProduct = async (
         );
 
         return res.status(200).json({ msg: "O nome do produto foi alterado" });
-    } catch (error: unknown) {
-        if (error instanceof Error) {
-            return { details: error.message };
-        }
-        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
+    } catch (error) {
+        return res
+            .status(500)
+            .json({ error: "Error 500", details: error.message });
     }
 };
 
-export const deleteProduct = async (
-    req: Request,
-    res: Response
-): Promise<any> => {
+export const deleteProduct = async (req, res) => {
     const bodySchema = z.object({
         adminId: z.coerce
             .string()
@@ -427,10 +411,9 @@ export const deleteProduct = async (
         await productModel.findByIdAndDelete(data.productId);
 
         return res.status(200).json({ msg: "Produto excluído com sucesso!" });
-    } catch (error: unknown) {
-        if (error instanceof Error) {
-            return { details: error.message };
-        }
-        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
+    } catch (error) {
+        return res
+            .status(500)
+            .json({ error: "Error 500", details: error.message });
     }
 };

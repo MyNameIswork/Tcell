@@ -1,10 +1,9 @@
 import { z } from "zod";
-import type { Request, Response } from "express";
 import linkModel from "../models/linkModel.js";
 import { Types } from "mongoose";
 import userModel from "../models/userModel.js";
 
-export const createLink = async (req: Request, res: Response): Promise<any> => {
+export const createLink = async (req, res) => {
     const bodySchema = z.array(
         z.object({
             adminId: z.coerce
@@ -62,15 +61,14 @@ export const createLink = async (req: Request, res: Response): Promise<any> => {
             );
         }
         return res.status(201).json({ msg: "Link criado com sucesso!" });
-    } catch (error: unknown) {
-        if (error instanceof Error) {
-            return { details: error.message };
-        }
-        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
+    } catch (error) {
+        return res
+            .status(500)
+            .json({ error: "Error 500", details: "Erro desconhecido" });
     }
 };
 
-export const deleteLink = async (req: Request, res: Response): Promise<any> => {
+export const deleteLink = async (req, res) => {
     const bodySchema = z.object({
         adminId: z.coerce
             .string()
@@ -103,10 +101,9 @@ export const deleteLink = async (req: Request, res: Response): Promise<any> => {
         }
         await linkModel.findByIdAndDelete(data.linkId);
         return res.status(200).json({ error: "Link deletado com sucesso!" });
-    } catch (error: unknown) {
-        if (error instanceof Error) {
-            return { details: error.message };
-        }
-        return { details: "Erro desconhecido" }; // Fallback para casos inesperados
+    } catch (error) {
+        return res
+            .status(500)
+            .json({ error: "Error 500", details: "Erro desconhecido" });
     }
 };
