@@ -13,6 +13,7 @@ import ImageBannerTwo from "../assets/img/banner-16.jpg";
 import ImageBannerThree from "../assets/img/Banner-servicos-1.jpg";
 //import api from "../api/api";
 import axios from "axios";
+import Loading from "../components/Loading";
 
 export default function Home() {
   const [products, setProducts] = useState([]);
@@ -71,36 +72,38 @@ export default function Home() {
   };
 
   return (
-    <main className="flex flex-1 justify-center items-center flex-col p-2 gap-2">
-      <Banner images={bannerOne} />
-      <CategoryBanner />
-      <div className="flex justify-center items-center flex-wrap gap-2 md:w-3/4 w-full">
-        {products.map((item) => (
-          <CardProduct key={item._id} product={item} />
-        ))}
-      </div>
-      <div className="flex justify-center items-center flex-wrap gap-2 md:w-3/4 w-full">
-        {Array.from({ length: 2 }).map((_, index) => (
-          <div key={index} className="md:h-[300px] flex-grow rounded-2xl">
-            <img
-              className="aspect-video md:h-full w-full object-cover rounded-2xl"
-              src="https://images.pexels.com/photos/18861233/pexels-photo-18861233/free-photo-of-clique-no-matterhorn.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-              alt=""
-            />
-          </div>
-        ))}
-      </div>
-      <div className="flex justify-center items-center flex-wrap gap-2 md:w-3/4 w-full">
-        {products.map((item) => (
-          <CardProduct key={item._id} product={item} />
-        ))}
-      </div>
-      <Banner images={bannerTwo} />
-      <Whatsapp
-        title={"Fale Conosco"}
-        contact={"21993747471"}
-        message={"Tudo Ok"}
-      />
-    </main>
+    <Loading>
+      <main className="flex flex-1 justify-center items-center flex-col p-2 gap-2">
+        <Banner images={bannerOne} />
+        <CategoryBanner />
+        <div className="flex justify-center items-center flex-wrap gap-2 md:w-3/4 w-full">
+          {products.map((item) => (
+            <CardProduct key={item._id} product={item} />
+          ))}
+        </div>
+        <div className="flex justify-center items-center flex-wrap gap-2 md:w-3/4 w-full">
+          {Array.from({ length: 2 }).map((_, index) => (
+            <div key={index} className="md:h-[300px] flex-grow rounded-2xl">
+              <img
+                className="aspect-video md:h-full w-full object-cover rounded-2xl"
+                src="https://images.pexels.com/photos/18861233/pexels-photo-18861233/free-photo-of-clique-no-matterhorn.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                alt=""
+              />
+            </div>
+          ))}
+        </div>
+        <div className="flex justify-center items-center flex-wrap gap-2 md:w-3/4 w-full">
+          {products.map((item) => (
+            <CardProduct key={item._id} product={item} />
+          ))}
+        </div>
+        <Banner images={bannerTwo} />
+        <Whatsapp
+          title={"Fale Conosco"}
+          contact={"21993747471"}
+          message={"Tudo Ok"}
+        />
+      </main>
+    </Loading>
   );
 }

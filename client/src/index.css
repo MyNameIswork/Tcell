@@ -10,6 +10,11 @@
   text-decoration: none;
   font-family: "Inter", serif;
 }
+
+::root {
+  --claro: #f7f7f7;
+}
+
 html {
   scroll-behavior: smooth;
 }

@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 
 export default function FooterSide() {
   return (
-    <footer>
-      <div className="flex justify-center items-center flex-col border-t border-zinc-200">
+    <footer className="z-50">
+      <div className="flex justify-center items-center flex-col border-t border-zinc-200 ">
         <div className="md:p-10 p-3 flex md:justify-around justify-center flex-wrap md:flex-row flex-col w-full md:items-start items-center gap-3">
           <div className="flex flex-col">
             <h2 className="font-bold text-xl">Tcell Celulares</h2>
