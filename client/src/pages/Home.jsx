@@ -78,9 +78,9 @@ export default function Home() {
         <Banner images={bannerOne} />
         <CategoryBanner />
         <div className="grid grid-cols-5 gap-2 md:w-3/4 w-full">
-          {products.map((item) => (
-            <CardProduct key={item._id} product={item} />
-          ))}
+          {products &&
+            products.length > 0 &&
+            products.map((item) => <CardProduct product={item} />)}
         </div>
         <div className="flex justify-center items-center flex-wrap gap-2 md:w-3/4 w-full">
           {Array.from({ length: 2 }).map((_, index) => (
@@ -94,9 +94,9 @@ export default function Home() {
           ))}
         </div>
         <div className="grid grid-cols-5 gap-2 md:w-3/4 w-full">
-          {products.map((item) => (
-            <CardProduct key={item._id} product={item} />
-          ))}
+          {products &&
+            products.length > 0 &&
+            products.map((item) => <CardProduct product={item} />)}
         </div>
         <Banner images={bannerTwo} />
         <Whatsapp
