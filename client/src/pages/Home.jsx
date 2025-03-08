@@ -17,6 +17,7 @@ import Loading from "../components/Loading";
 
 export default function Home() {
   const [products, setProducts] = useState([]);
+  console.log("Produtos", products);
 
   const bannerOne = [
     {
