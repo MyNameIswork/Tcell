@@ -1,4 +1,5 @@
 import Store from "../assets/img/storeBanner.jpeg";
+import { Link } from "react-router-dom";
 import Digitais from "../assets/img/produtos-digitais.png";
 import CategorieManutence from "../assets/img/Manutence.webp";
 import Assinatura from "../assets/img/assinatura_de_tv.jpg";
@@ -7,7 +8,10 @@ export default function CategoryBanner() {
   return (
     <div className="flex items-center justify-center gap-2 md:p-3 p-0 w-full">
       <div className="md:w-3/4 md:max-w-[1200px] w-full md:h-[450px] h-auto flex justify-center items-center md:flex-row flex-col gap-2">
-        <div className="h-full w-full rounded-2xl overflow-hidden relative">
+        <Link
+          to="/loja"
+          className="h-full w-full rounded-2xl overflow-hidden relative"
+        >
           <img
             className="h-full w-full object-cover rounded-2xl"
             src={Store}
@@ -23,10 +27,13 @@ export default function CategoryBanner() {
               compra.
             </p>
           </div>
-        </div>
+        </Link>
         <div className="flex flex-col gap-2 h-full md:w-1/2 w-full">
           <div className="flex justify-center items-center md:flex-row flex-col md:h-[600px] h-auto gap-2">
-            <div className="md:w-[200px] w-full bg-purple-600 md:h-full rounded-2xl overflow-hidden p-3 flex flex-col justify-around items-center gap-3">
+            <Link
+              to="/loja"
+              className="md:w-[200px] w-full bg-purple-600 md:h-full rounded-2xl overflow-hidden p-3 flex flex-col justify-around items-center gap-3"
+            >
               <div className="">
                 <img className="w-34" src={Digitais} alt="Produtos Digitais" />
               </div>
@@ -35,9 +42,12 @@ export default function CategoryBanner() {
                   Produtos Digitais
                 </h2>
               </div>
-            </div>
+            </Link>
             <div className="md:w-[200px] h-full overflow-hidden flex flex-col gap-2">
-              <div className="h-1/2 w-full bg-blue-500 rounded-2xl relative flex justify-center items-center">
+              <Link
+                to="/assinatura-de-tv"
+                className="h-1/2 w-full bg-blue-500 rounded-2xl relative flex justify-center items-center"
+              >
                 <img
                   className="h-full w-full rounded-2xl object-cover"
                   src={Assinatura}
@@ -51,16 +61,22 @@ export default function CategoryBanner() {
                     Assinatura de Tv
                   </span>
                 </div>
-              </div>
-              <div className="h-1/2 w-full bg-blue-500 rounded-2xl flex flex-col gap-1 justify-center items-center p-3">
+              </Link>
+              <Link
+                to="/programas-links"
+                className="h-1/2 w-full bg-blue-500 rounded-2xl flex flex-col gap-1 justify-center items-center p-3"
+              >
                 <img src={ArquivosLinks} alt="" />
                 <h2 className="font-bold text-white md:text-lg text-2xl">
                   Programas e Links
                 </h2>
-              </div>
+              </Link>
             </div>
           </div>
-          <div className="md:w-full md:h-1/2 aspect-video rounded-2xl overflow-hidden flex justify-start items-center border border-zinc-200">
+          <Link
+            to="/reparo"
+            className="md:w-full md:h-1/2 aspect-video rounded-2xl overflow-hidden flex justify-start items-center border border-zinc-200"
+          >
             <img className="h-full" src={CategorieManutence} alt="" />
             <div className="bg-black flex-grow flex h-full justify-center items-center gap-1 flex-col md:py-3 md:px-2 p-2">
               <h2 className="font-bold text-2xl text-white text-center">
@@ -75,7 +91,7 @@ export default function CategoryBanner() {
                 </span>
               </div>
             </div>
-          </div>
+          </Link>
         </div>
       </div>
     </div>

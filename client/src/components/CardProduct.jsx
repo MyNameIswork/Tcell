@@ -1,39 +1,31 @@
+import React from "react";
 import { IoCart } from "react-icons/io5";
-import PropTypes from "prop-types";
 
-export default function CardProduct({ product }) {
+export default function CardProduct({ index }) {
   return (
-    <div className="border border-zinc-200 rounded-t-2xl flex flex-col bg-white w-[300px]">
-      <div className="relative flex justify-center items-center">
-        <div className="absolute top-0 right-0 m-3 rounded-md text-white bg-red-500 px-3 max-w-full p-0.5 shadow-sm">
-          <h3 className="font-medium text-sm truncate uppercase">
-            R$ {product.price}
-          </h3>
-        </div>
+    <div
+      key={index}
+      className="h-auto md:w-auto w-full rounded-2xl flex flex-col justify-between items-center hover:cursor-pointer hover:shadow-sm transition-all ease-in duration-150 bg-white"
+    >
+      <div className="flex-grow w-full relative flex justify-center items-center">
+        <span className="absolute top-0 right-0 m-3 font-semibold text-zinc-100 bg-black px-3 py-0.5 rounded-full">
+          R$ 300
+        </span>
         <img
-          className="border-b border-zinc-200 md:h-[300px] md:w-[300px] h-auto w-full aspect-square object-cover rounded-2xl"
-          src={product.photos}
-          alt={product.product}
+          className="object-cover w-full rounded-t-2xl aspect-video"
+          src="https://images.pexels.com/photos/30135207/pexels-photo-30135207/free-photo-of-vista-urbana-da-arquitetura-classica-de-nova-york.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+          alt="foto"
         />
       </div>
-      <div className="flex justify-between items-center gap-1 px-2 py-1">
-        <h2
-          className="font-medium text-lg truncate uppercase w-4/5"
-          title={product.product}
-        >
-          {product.product}
+      <div className="w-full p-3 flex flex-col gap-2 rounded-b-2xl border border-zinc-200">
+        <h2 className="font-bold text-zinc-800 line-clamp-2 leading-5 text-center">
+          Comedouro Bebedouro Gato e Cachorro Elevado Pet Mdf
         </h2>
-        <IoCart className="text-xl hover:cursor-pointer" />
+        <button className="bg-black flex items-center justify-center gap-1 text-zinc-100 font-bold px-3 py-1 w-full rounded-full">
+          <IoCart />
+          Comprar
+        </button>
       </div>
     </div>
   );
 }
-
-CardProduct.propTypes = {
-  product: PropTypes.shape({
-    id: PropTypes.number.isRequired,
-    name: PropTypes.string.isRequired,
-    price: PropTypes.string.isRequired,
-    image: PropTypes.string.isRequired,
-  }).isRequired,
-};

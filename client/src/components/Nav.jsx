@@ -6,7 +6,9 @@ export default function Nav() {
   return (
     <div className="flex flex-col justify-between min-h-dvh md:min-h-screen">
       <HeaderBar />
-      <Outlet />
+      <main>
+        <Outlet />
+      </main>
       <FooterSide />
     </div>
   );

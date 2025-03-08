@@ -57,7 +57,7 @@ export default function Login() {
   };
 
   return (
-    <main className="flex flex-1 justify-center items-center flex-col md:gap-3">
+    <main className="flex flex-1 justify-center items-center flex-col md:gap-3 gap-2">
       <section>
         <div className="p-3 border border-zinc-200 rounded-md bg-white shadow-sm">
           <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
