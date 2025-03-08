@@ -55,7 +55,7 @@ export default function Home() {
   const handleDataProduct = async () => {
     try {
       const response = await axios.get(
-        "https://tcellecommerce.onrender.com/api/v1/product/list"
+        "https://tcellecommerce.onrender.com/api/v1/product/store/1"
       );
 
       if (!response.data.list || response.data.list.length === 0) {
@@ -76,7 +76,7 @@ export default function Home() {
       <main className="flex flex-1 justify-center items-center flex-col p-2 gap-2">
         <Banner images={bannerOne} />
         <CategoryBanner />
-        <div className="flex justify-center items-center flex-wrap gap-2 md:w-3/4 w-full">
+        <div className="grid grid-cols-5 gap-2 md:w-3/4 w-full">
           {products.map((item) => (
             <CardProduct key={item._id} product={item} />
           ))}

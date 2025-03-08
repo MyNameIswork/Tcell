@@ -23,6 +23,62 @@ const streamUpload = (buffer, folder) => {
     });
 };
 
+export const listLimitedProducts = async (req, res) => {
+    const { page: pageParam = "1" } = req.params; // Pega como string, padrão "1"
+    const page = parseInt(pageParam) || 1; // Converte para número, padrão 1
+
+    // Validação para página negativa
+    if (page < 1) {
+        return res.status(400).json({
+            error: "A página deve ser um número positivo",
+        });
+    }
+
+    try {
+        const countProducts = await productModel.countDocuments({
+            blocked: { $ne: true },
+        });
+        if (countProducts < 1) {
+            return res.status(400).json({
+                error: "Não tem nenhum produto disponível no momento",
+            });
+        }
+
+        const limit = 15;
+        const skip = (page - 1) * limit; // Calcula quantos produtos pular
+
+        const products = await productModel
+            .find({ blocked: { $ne: true } })
+            .select("_id product photos mode categorie price stock")
+            .skip(skip) // Pula os produtos das páginas anteriores
+            .limit(limit); // Limita a 15 produtos por página
+
+        if (!products || products.length === 0) {
+            return res.status(400).json({
+                error: "Não há mais produtos desbloqueados para exibir nesta página",
+            });
+        }
+
+        const totalPages = Math.ceil(countProducts / limit); // Calcula o total de páginas
+
+        return res.status(200).json({
+            msg: `Produtos da página ${page}`,
+            list: products,
+            pagination: {
+                currentPage: page,
+                totalPages: totalPages,
+                totalProducts: countProducts,
+                productsPerPage: limit,
+            },
+        });
+    } catch (error) {
+        return res.status(500).json({
+            error: "Erro interno no servidor",
+            details: error.message,
+        });
+    }
+};
+
 export const listProducts = async (req, res) => {
     try {
         const countProducts = await productModel.countDocuments();
