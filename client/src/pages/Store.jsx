@@ -6,6 +6,8 @@ import Loading from "../components/Loading";
 import BannerOne from "../assets/img/Banner-servicos.jpg";
 import BannerTwo from "../assets/img/Point-Mini-Cupom.jpg";
 import BannerThree from "../assets/img/Banner-servicos-1.jpg";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 const bannerOne = [
   {
@@ -23,6 +25,31 @@ const bannerOne = [
 ];
 
 export default function Store() {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    handleDataProduct();
+  }, []);
+
+  const handleDataProduct = async () => {
+    try {
+      const response = await axios.get(
+        "https://tcellecommerce.onrender.com/api/v1/product/store/1"
+      );
+
+      if (!response.data.list || response.data.list.length === 0) {
+        console.warn("Nenhum produto encontrado.");
+        setProducts([]); // Garante que não haverá erro ao mapear os produtos
+        return;
+      }
+
+      setProducts(response.data.list);
+    } catch (error) {
+      console.error("Erro ao carregar produtos:", error.message);
+      setProducts([]); // Evita um crash no frontend
+    }
+  };
+
   return (
     <Loading>
       <section>
@@ -34,9 +61,9 @@ export default function Store() {
         <div className="flex flex-1 p-2 gap-2">
           <FilterProduct />
           <div className="grid grid-cols-5 flex-wrap gap-2 w-full">
-            {Array.from({ length: 15 }).map((_, index) => (
-              <CardProduct key={index} />
-            ))}
+            {products &&
+              products.length > 0 &&
+              products.map((item) => <CardProduct product={item} />)}
           </div>
         </div>
       </section>
