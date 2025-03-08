@@ -5,19 +5,19 @@ export default function CardProduct({ product }) {
   return (
     <div
       key={product._id}
-      className="h-auto md:w-auto w-full rounded-2xl flex flex-col justify-between items-center hover:cursor-pointer hover:shadow-sm transition-all ease-in duration-150 bg-white"
+      className="h-auto md:w-auto w-full rounded-2xl flex flex-col items-center hover:cursor-pointer hover:shadow-sm transition-all ease-in duration-150 bg-white border border-zinc-200"
     >
       <div className="flex-grow w-full relative flex justify-center items-center">
         <span className="absolute top-0 right-0 m-3 font-semibold text-zinc-100 bg-black px-3 py-0.5 rounded-full">
           R$ {product.price}
         </span>
         <img
-          className="object-cover w-full rounded-t-2xl aspect-video"
+          className="object-cover w-full rounded-t-2xl aspect-square"
           src={product.photos[0]}
           alt="foto"
         />
       </div>
-      <div className="w-full p-3 flex flex-col gap-2 rounded-b-2xl border border-zinc-200">
+      <div className="w-full p-3 flex flex-col gap-2 rounded-b-2xl border-t border-zinc-200">
         <h2 className="font-bold text-zinc-800 line-clamp-2 leading-5 text-center">
           {product.product}
         </h2>
