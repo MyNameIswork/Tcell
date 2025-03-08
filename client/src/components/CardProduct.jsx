@@ -12,7 +12,7 @@ export default function CardProduct({ product }) {
           R$ {product.price}
         </span>
         <img
-          className="object-cover w-full rounded-t-2xl aspect-square"
+          className="object-cover h-full w-full rounded-t-2xl aspect-square"
           src={product.photos[0]}
           alt="foto"
         />
