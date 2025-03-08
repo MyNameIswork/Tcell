@@ -9,7 +9,7 @@ export default function CardProduct({ product }) {
     >
       <div className="flex-grow w-full relative flex justify-center items-center">
         <span className="absolute top-0 right-0 m-3 font-semibold text-zinc-100 bg-black/40 px-3 py-0.5 rounded-full">
-          R$ {product.price}
+          R$ {product.price.toFixed(2).replace(".", ",")}
         </span>
         <img
           className="object-cover h-full w-full aspect-square"
