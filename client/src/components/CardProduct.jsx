@@ -18,7 +18,10 @@ export default function CardProduct({ product }) {
         />
       </div>
       <div className="w-full p-3 flex flex-col gap-2 rounded-b-2xl border-t border-zinc-200">
-        <h2 className="font-bold text-zinc-800 line-clamp-2 leading-5 text-center">
+        <h2
+          className="font-bold text-zinc-800 line-clamp-2 leading-5 text-center"
+          title={product.product}
+        >
           {product.product}
         </h2>
         <button className="bg-black flex items-center justify-center gap-1 text-zinc-100 font-bold px-3 py-1 w-full rounded-full">
