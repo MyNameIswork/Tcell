@@ -92,7 +92,7 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <div className="flex justify-center items-center flex-wrap gap-2 md:w-3/4 w-full">
+        <div className="grid grid-cols-5 gap-2 md:w-3/4 w-full">
           {products.map((item) => (
             <CardProduct key={item._id} product={item} />
           ))}
