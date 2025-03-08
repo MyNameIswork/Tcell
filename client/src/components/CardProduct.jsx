@@ -8,7 +8,7 @@ export default function CardProduct({ product }) {
       className="h-auto md:w-auto w-full rounded-2xl flex flex-col items-center hover:cursor-pointer hover:shadow-sm transition-all ease-in duration-150 bg-white border border-zinc-200"
     >
       <div className="flex-grow w-full relative flex justify-center items-center">
-        <span className="absolute top-0 right-0 m-3 font-semibold text-zinc-100 bg-black px-3 py-0.5 rounded-full">
+        <span className="absolute top-0 right-0 m-3 font-semibold text-zinc-100 bg-black/40 px-3 py-0.5 rounded-full">
           R$ {product.price}
         </span>
         <img
