@@ -72,11 +72,11 @@ export default function LinksFiles() {
           Links
         </span>
       </div>
-      <div className="flex justify-center items-center">
-        <div className="p-3 h-auto md:w-3/4 w-full border border-zinc-200 flex justify-center items-center flex-wrap gap-2">
+      <div className="flex justify-center items-center w-full">
+        <div className="p-3 h-auto md:w-3/4 w-full flex justify-center items-center flex-wrap gap-2">
           {selectedOption === "Links" ? (
             links.length > 0 ? (
-              <div className="flex flex-col justify-center items-center gap-2">
+              <div className="flex flex-col justify-center items-center flex-wrap gap-2">
                 {links.map((item, index) => (
                   <div
                     key={index}
