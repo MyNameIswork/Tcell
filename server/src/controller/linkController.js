@@ -3,6 +3,22 @@ import linkModel from "../models/linkModel.js";
 import { Types } from "mongoose";
 import userModel from "../models/userModel.js";
 
+export const listLinks = async (req, res) => {
+    try {
+        const links = await linkModel.find().select("name links");
+        if (links.length < 1) {
+            return res.status(400).json({ error: "Não achamos nenhum link" });
+        }
+
+        return res.status(200).json({ msg: "Lista de links", list: links });
+    } catch (error) {
+        return res.status(500).json({
+            error: "Não consigo mostrar a lista de links",
+            details: error.message,
+        });
+    }
+};
+
 export const createLink = async (req, res) => {
     const bodySchema = z.array(
         z.object({

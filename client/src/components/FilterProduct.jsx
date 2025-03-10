@@ -93,7 +93,7 @@ export default function FilterProduct() {
           <div className="">
             <h3 className="font-semibold text-xl">Categorias:</h3>
           </div>
-          <div className="flex flex-col gap-1 max-h-[630px] overflow-y-auto">
+          <div className="flex flex-col gap-1">
             {petShopCategories.map((item, index) => (
               <label
                 key={index}

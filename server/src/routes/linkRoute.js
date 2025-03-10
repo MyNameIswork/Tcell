@@ -1,8 +1,13 @@
 import { Router } from "express";
-import { createLink, deleteLink } from "../controller/linkController.js";
+import {
+    listLinks,
+    createLink,
+    deleteLink,
+} from "../controller/linkController.js";
 
 const router = Router();
 
+router.get("/list", listLinks);
 router.post("/create", createLink);
 router.delete("/delete", deleteLink);
 

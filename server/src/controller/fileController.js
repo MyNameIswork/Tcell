@@ -3,6 +3,26 @@ import fileModel from "../models/fileModel.js";
 import { Types } from "mongoose";
 import userModel from "../models/userModel.js";
 
+export const listFiles = async (req, res) => {
+    const { device } = req.query;
+
+    try {
+        const files = await fileModel.find({ device });
+        if (files.length < 1) {
+            return res
+                .status(400)
+                .json({ error: "Não foi possível encontrar nenhum produto" });
+        }
+
+        return res.status(200).json({ msg: "Lista de programas", list: files });
+    } catch (error) {
+        return res.status(500).json({
+            error: "Não foi possível mostrar a lista de programas",
+            details: error.message,
+        });
+    }
+};
+
 export const createFile = async (req, res) => {
     const bodySchema = z.array(
         z.object({
