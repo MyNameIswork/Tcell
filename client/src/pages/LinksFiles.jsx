@@ -38,7 +38,7 @@ export default function LinksFiles() {
     // Removed unused event parameter
     try {
       const response = await axios.get(
-        `https://tcellecommerce.onrender.com/api/v1/files/list?device=${device}`
+        `https://tcellecommerce.onrender.com/api/v1/file/list?device=${device}`
       );
       setFiles(response.data.list);
     } catch (error) {

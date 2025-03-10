@@ -7,7 +7,7 @@ export const listFiles = async (req, res) => {
     const { device } = req.query;
 
     try {
-        const files = await fileModel.find({ device });
+        const files = await fileModel.find({ device: device });
         if (files.length < 1) {
             return res
                 .status(400)
