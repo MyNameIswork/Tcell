@@ -73,12 +73,15 @@ export default function LinksFiles() {
         </span>
       </div>
       <div className="flex justify-center items-center">
-        <div className="p-3 h-auto w-[250px] border border-zinc-200 bg-white overflow-auto">
+        <div className="p-3 h-auto md:w-3/4 w-full border border-zinc-200 flex justify-center items-center flex-wrap gap-2">
           {selectedOption === "Links" ? (
             links.length > 0 ? (
               <div className="flex flex-col justify-center items-center gap-2">
                 {links.map((item, index) => (
-                  <div key={index} className="text-center">
+                  <div
+                    key={index}
+                    className="text-center p-3 rounded-md border border-zinc-200"
+                  >
                     <h3 className="font-medium text-lg">{item.name}</h3>
                     <Link
                       to={item.link}
