@@ -102,7 +102,9 @@ export default function Manutence() {
           className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center"
           onChange={(e) => setBrand(e.target.value)}
         >
-          <option value="">Selecione uma marca</option>
+          <option value="" disabled>
+            Selecione uma marca
+          </option>
           {listBrand.map((item, index) => (
             <option key={index} value={item}>
               {item}
@@ -116,7 +118,9 @@ export default function Manutence() {
             className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center"
             onChange={(e) => setManutence(e.target.value)}
           >
-            <option value="">Selecione um tipo de manutenção</option>
+            <option value="" disabled>
+              Selecione um tipo de manutenção
+            </option>
             {manutenceOptions.map((item, index) => (
               <option key={index} value={item.manutence}>
                 {item.manutence}
@@ -131,7 +135,9 @@ export default function Manutence() {
             className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center"
             onChange={(e) => setSelectedManutence(e.target.value)}
           >
-            <option value="">Selecione um modelo</option>
+            <option value="" disabled>
+              Selecione um modelo
+            </option>
             {models.map((item, index) => (
               <option key={index} value={item.model}>
                 {item.model}
