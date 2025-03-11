@@ -28,6 +28,8 @@ export default function Manutence() {
     models: "",
   });
 
+  console.log("Details: ", details);
+
   // Atualiza o estado details sempre que brand, manutence ou selectedManutence mudar
   useEffect(() => {
     setDetails({
@@ -121,9 +123,6 @@ export default function Manutence() {
             Consertar
           </button>
         </div>
-
-        {/* Para depuração, exibe o estado atual do details */}
-        <pre>{JSON.stringify(details, null, 2)}</pre>
       </div>
     </div>
   );
