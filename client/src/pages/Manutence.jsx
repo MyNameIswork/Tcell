@@ -19,8 +19,9 @@ const listBrand = [
 
 export default function Manutence() {
   const [brand, setBrand] = useState("");
-  const [manutence, setManutence] = useState("");
-  const [models, setModels] = useState([]);
+  const [manutence, setManutence] = useState(""); // Garante que seja string
+  const [manutenceOptions, setManutenceOptions] = useState([]); // Lista de opções de manutenção
+  const [models, setModels] = useState([]); // Lista de modelos
   const [selectedManutence, setSelectedManutence] = useState("");
   const [details, setDetails] = useState({
     brand: "",
@@ -30,7 +31,7 @@ export default function Manutence() {
 
   console.log("Details: ", details);
 
-  // Atualiza o estado details sempre que brand, manutence ou selectedManutence mudar
+  // Atualiza o estado details
   useEffect(() => {
     setDetails({
       brand: brand,
@@ -39,14 +40,14 @@ export default function Manutence() {
     });
   }, [brand, manutence, selectedManutence]);
 
-  // Fetch para buscar manutence quando a marca muda
+  // Fetch quando brand muda
   useEffect(() => {
     if (brand) {
       fetchManutence();
     }
   }, [brand]);
 
-  // Fetch para buscar modelos quando manutence muda
+  // Fetch quando manutence muda
   useEffect(() => {
     if (manutence) {
       fetchModels();
@@ -58,7 +59,9 @@ export default function Manutence() {
       const response = await axios.get(
         `https://tcellecommerce.onrender.com/api/v1/manutence/list/manutence?brand=${brand}`
       );
-      setManutence(response.data.list[0] || ""); // Ajuste conforme a estrutura da resposta
+      const list = response.data.list || [];
+      setManutenceOptions(list); // Armazena todas as opções de manutenção
+      setManutence(list.length > 0 ? list[0].manutence : ""); // Define o primeiro valor como string
     } catch (error) {
       console.error("Erro ao buscar manutence:", error.message);
     }
@@ -91,15 +94,18 @@ export default function Manutence() {
           ))}
         </select>
 
-        {manutence && (
+        {manutenceOptions.length > 0 && (
           <select
             value={manutence}
             className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer"
             onChange={(e) => setManutence(e.target.value)}
           >
             <option value="">Selecione um tipo de manutenção</option>
-            {/* Supondo que manutence seja uma string ou lista ajustada */}
-            <option value={manutence}>{manutence}</option>
+            {manutenceOptions.map((item, index) => (
+              <option key={index} value={item.manutence}>
+                {item.manutence}
+              </option>
+            ))}
           </select>
         )}
 
@@ -111,8 +117,8 @@ export default function Manutence() {
           >
             <option value="">Selecione um modelo</option>
             {models.map((item, index) => (
-              <option key={index} value={item.model}>
-                {item.model}
+              <option key={index} value={item.model || item}>
+                {item.model || item}
               </option>
             ))}
           </select>
@@ -123,6 +129,9 @@ export default function Manutence() {
             Consertar
           </button>
         </div>
+
+        {/* Para depuração */}
+        <pre>{JSON.stringify(details, null, 2)}</pre>
       </div>
     </div>
   );
