@@ -45,6 +45,9 @@ export default function Manutence() {
     if (brand) {
       fetchManutence();
     }
+    if (manutence) {
+      fetchModels();
+    }
   }, [brand]);
 
   // Fetch quando manutence muda
@@ -85,7 +88,7 @@ export default function Manutence() {
 
   return (
     <div className="flex flex-1 justify-center items-center">
-      <div className="w-auto p-3 rounded-2xl border border-zinc-200 flex flex-col gap-2 justify-center items-center">
+      <div className="w-auto p-3 rounded-2xl flex flex-col gap-2 justify-center items-center">
         <select
           value={brand}
           className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer"
