@@ -1,6 +1,6 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-
+import { GrConfigure } from "react-icons/gr";
 const listBrand = [
   "Nokia",
   "OnePlus",
@@ -87,7 +87,7 @@ export default function Manutence() {
   };
 
   return (
-    <div className="flex flex-1 justify-center items-center flex-col gap-5">
+    <div className="flex flex-1 justify-center items-center flex-col md:gap-5 gap-3 p-3">
       <div className="flex flex-col justify-center items-center">
         <h1 className="font-bold text-4xl">Conserte o seu aparelho</h1>
         <p className="text-pretty text-zinc-700 font-light text-center">
@@ -139,7 +139,8 @@ export default function Manutence() {
         )}
 
         <div>
-          <button className="px-3 py-1 rounded-md bg-black text-white font-bold">
+          <button className="px-3 py-1 rounded-md bg-black text-white font-bold flex justify-center items-center gap-1">
+            <GrConfigure />
             Consertar
           </button>
         </div>
