@@ -87,7 +87,13 @@ export default function Manutence() {
   };
 
   return (
-    <div className="flex flex-1 justify-center items-center">
+    <div className="flex flex-1 justify-center items-center flex-col gap-5">
+      <div className="flex flex-col justify-center items-center gap-3">
+        <h1>Conserte o seu aparelho</h1>
+        <p className="text-pretty text-zinc-700 font-light text-center">
+          Faça a troca da tela, bateria do seu celular, Ipad ou tablet
+        </p>
+      </div>
       <div className="w-auto p-3 rounded-2xl flex flex-col gap-2 justify-center items-center">
         <select
           value={brand}
