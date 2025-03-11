@@ -89,7 +89,7 @@ export default function Manutence() {
   return (
     <div className="flex flex-1 justify-center items-center flex-col md:gap-5 gap-3 p-3">
       <div className="flex flex-col justify-center items-center">
-        <h1 className="font-bold text-4xl text-center break-words">
+        <h1 className="font-bold text-4xl text-center outline-none break-words">
           Conserte o seu aparelho
         </h1>
         <p className="text-pretty text-zinc-700 font-light text-center">
@@ -99,7 +99,7 @@ export default function Manutence() {
       <div className="w-auto p-3 rounded-2xl flex flex-col gap-2 justify-center items-center">
         <select
           value={brand}
-          className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center"
+          className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center outline-none"
           onChange={(e) => setBrand(e.target.value)}
         >
           <option value="" disabled>
@@ -115,7 +115,7 @@ export default function Manutence() {
         {manutenceOptions.length > 0 && (
           <select
             value={manutence}
-            className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center"
+            className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center outline-none"
             onChange={(e) => setManutence(e.target.value)}
           >
             <option value="" disabled>
@@ -132,7 +132,7 @@ export default function Manutence() {
         {models.length > 0 && (
           <select
             value={selectedManutence}
-            className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center"
+            className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center outline-none"
             onChange={(e) => setSelectedManutence(e.target.value)}
           >
             <option value="" disabled>
