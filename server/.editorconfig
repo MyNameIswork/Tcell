@@ -1,0 +1,36 @@
+# Define regras padrão para todos os arquivos
+[*]
+charset = utf-8                  # Define a codificação para UTF-8
+end_of_line = lf                  # Usa quebra de linha LF (Unix)
+insert_final_newline = true       # Insere uma linha em branco no final do arquivo
+trim_trailing_whitespace = true   # Remove espaços em branco no final das linhas
+indent_style = space              # Usa espaços para indentação
+indent_size = 2                   # Define o tamanho da indentação como 2 espaços
+
+# Regras específicas para arquivos de código
+[*.{js,jsx,ts,tsx,html,css,scss,json,yml,md}]
+indent_size = 2
+
+# Regras para arquivos do Makefile
+[Makefile]
+indent_style = tab                # Usa tabulação em vez de espaços
+
+# Regras para arquivos YAML específicos
+[*.yml]
+indent_size = 2
+
+# Regras para arquivos Python
+[*.py]
+indent_size = 4
+
+
+
+#Configuração	O que faz
+#root = true	Indica que este é o arquivo .editorconfig raiz (evita herança de outros arquivos .editorconfig).
+#charset = utf-8	Define a codificação dos arquivos como UTF-8.
+#end_of_line = lf	Define o tipo de quebra de linha: lf (Unix), crlf (Windows) ou cr (Mac antigo).
+#insert_final_newline = true	Adiciona uma linha em branco no final do arquivo automaticamente.
+#trim_trailing_whitespace = true	Remove espaços em branco no final das linhas.
+#indent_style = space	Define o tipo de indentação: space (espaços) ou tab (tabulações).
+#indent_size = 2	Define o tamanho da indentação (número de espaços ou largura do tab).
+

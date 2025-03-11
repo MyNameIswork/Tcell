@@ -95,6 +95,31 @@ import manutenceModel from "../models/manutenceModel.js";
     }
 };*/
 
+export const getListManutence = async (req, res) => {
+    const { brand } = req.query;
+    const searchManutence = await manutenceModel
+        .find({ brand: brand })
+        .select("manutence");
+
+    return res
+        .status(200)
+        .json({ msg: "Aqui está a lista", list: searchManutence });
+};
+
+export const getListModels = async (req, res) => {
+    const { brand, manutence } = req.query;
+    const searchAllModels = await manutenceModel
+        .find({
+            brand: brand,
+            manutence: manutence,
+        })
+        .select("models");
+
+    return res
+        .status(200)
+        .json({ msg: "Aqui está todos os modelos", list: searchAllModels });
+};
+
 export const createManutence = async (req, res) => {
     const bodySchema = z.array(
         z.object({
@@ -174,5 +199,71 @@ export const createManutence = async (req, res) => {
         return res
             .status(500)
             .json({ error: "Error 500", details: error.message });
+    }
+};
+
+export const deleteManutence = async (req, res) => {
+    const bodySchema = z.object({
+        adminId: z.coerce
+            .string()
+            .refine((val) => Types.ObjectId.isValid(val), {
+                message: "Id inválido",
+            }),
+        manutenceId: z.coerce
+            .string()
+            .refine((val) => Types.ObjectId.isValid(val), {
+                message: "Id inválido",
+            }),
+    });
+
+    const bodyValidation = bodySchema.safeParse(req.body);
+    if (!bodyValidation.success) {
+        return res
+            .status(400)
+            .json({ error: "Dados inválidos", details: error.message });
+    }
+    const { ...data } = bodyValidation.data;
+    try {
+        const isAdmin = await userModel.findById({ _id: data.adminId });
+
+        if (!isAdmin || isAdmin.role !== "admin") {
+            return res
+                .status(400)
+                .json({ error: "Não foi possível prosseguir" });
+        }
+
+        const searchManutence = await manutenceModel.findById({
+            _id: data.manutenceId,
+        });
+
+        if (!searchManutence) {
+            return res
+                .status(400)
+                .json({ error: "Não foi possível localizar essa manutenção" });
+        }
+
+        await manutenceModel
+            .findByIdAndDelete(data.manutenceId)
+            .then(async () => {
+                await userModel.findByIdAndUpdate(
+                    data.adminId,
+                    { $pull: { manutenceId: data.manutenceId } },
+                    { new: true }
+                );
+                return res
+                    .status(200)
+                    .json({ msg: "Manutenção deletada com sucesso!" });
+            })
+            .catch((error) => {
+                return res.status(409).json({
+                    error: "Deu um error na hora deletar a manutenção",
+                    details: error.message,
+                });
+            });
+    } catch (error) {
+        return res.status(500).json({
+            error: "Não foi possível deletar essa manutenção",
+            details: error.message,
+        });
     }
 };
