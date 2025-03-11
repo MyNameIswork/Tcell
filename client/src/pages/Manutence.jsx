@@ -19,9 +19,9 @@ const listBrand = [
 
 export default function Manutence() {
   const [brand, setBrand] = useState("");
-  const [manutence, setManutence] = useState(""); // Garante que seja string
-  const [manutenceOptions, setManutenceOptions] = useState([]); // Lista de opções de manutenção
-  const [models, setModels] = useState([]); // Lista de modelos
+  const [manutence, setManutence] = useState("");
+  const [manutenceOptions, setManutenceOptions] = useState([]);
+  const [models, setModels] = useState([]); // Array de { model, price }
   const [selectedManutence, setSelectedManutence] = useState("");
   const [details, setDetails] = useState({
     brand: "",
@@ -60,8 +60,8 @@ export default function Manutence() {
         `https://tcellecommerce.onrender.com/api/v1/manutence/list/manutence?brand=${brand}`
       );
       const list = response.data.list || [];
-      setManutenceOptions(list); // Armazena todas as opções de manutenção
-      setManutence(list.length > 0 ? list[0].manutence : ""); // Define o primeiro valor como string
+      setManutenceOptions(list);
+      setManutence(list.length > 0 ? list[0].manutence : "");
     } catch (error) {
       console.error("Erro ao buscar manutence:", error.message);
     }
@@ -72,7 +72,12 @@ export default function Manutence() {
       const response = await axios.get(
         `https://tcellecommerce.onrender.com/api/v1/manutence/list/models?brand=${brand}&manutence=${manutence}`
       );
-      setModels(response.data.list || []);
+      const list = response.data.list || [];
+      // Extrai o array models do primeiro documento, garantindo que seja um array
+      const modelList =
+        list.length > 0 && Array.isArray(list[0].models) ? list[0].models : [];
+      console.log("Modelos extraídos:", modelList); // Para depuração
+      setModels(modelList);
     } catch (error) {
       console.error("Erro ao buscar modelos:", error.message);
     }
@@ -117,8 +122,8 @@ export default function Manutence() {
           >
             <option value="">Selecione um modelo</option>
             {models.map((item, index) => (
-              <option key={index} value={item.model || item}>
-                {item.model || item}
+              <option key={index} value={item.model}>
+                {item.model}
               </option>
             ))}
           </select>

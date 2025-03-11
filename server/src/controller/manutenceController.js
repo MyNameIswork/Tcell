@@ -99,7 +99,7 @@ export const getListManutence = async (req, res) => {
     const { brand } = req.query;
     const searchManutence = await manutenceModel
         .find({ brand: brand })
-        .select("manutence");
+        .select("_id manutence");
 
     return res
         .status(200)
@@ -113,7 +113,7 @@ export const getListModels = async (req, res) => {
             brand: brand,
             manutence: manutence,
         })
-        .select("models");
+        .select("_id models");
 
     return res
         .status(200)
