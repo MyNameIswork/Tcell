@@ -111,8 +111,8 @@ export default function Manutence() {
           >
             <option value="">Selecione um modelo</option>
             {models.map((item, index) => (
-              <option key={index} value={item}>
-                {item}
+              <option key={index} value={item.model}>
+                {item.model}
               </option>
             ))}
           </select>
