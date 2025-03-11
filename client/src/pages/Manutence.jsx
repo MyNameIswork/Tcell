@@ -97,7 +97,7 @@ export default function Manutence() {
       <div className="w-auto p-3 rounded-2xl flex flex-col gap-2 justify-center items-center">
         <select
           value={brand}
-          className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer"
+          className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center"
           onChange={(e) => setBrand(e.target.value)}
         >
           <option value="">Selecione uma marca</option>
@@ -111,7 +111,7 @@ export default function Manutence() {
         {manutenceOptions.length > 0 && (
           <select
             value={manutence}
-            className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer"
+            className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center"
             onChange={(e) => setManutence(e.target.value)}
           >
             <option value="">Selecione um tipo de manutenção</option>
@@ -126,7 +126,7 @@ export default function Manutence() {
         {models.length > 0 && (
           <select
             value={selectedManutence}
-            className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer"
+            className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center"
             onChange={(e) => setSelectedManutence(e.target.value)}
           >
             <option value="">Selecione um modelo</option>
