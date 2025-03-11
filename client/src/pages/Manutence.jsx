@@ -85,7 +85,7 @@ export default function Manutence() {
 
   return (
     <div className="flex flex-1 justify-center items-center">
-      <div className="w-[300px] p-3 rounded-2xl border border-zinc-200 flex flex-col gap-2 justify-center items-center">
+      <div className="w-auto p-3 rounded-2xl border border-zinc-200 flex flex-col gap-2 justify-center items-center">
         <select
           value={brand}
           className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer"
@@ -134,9 +134,6 @@ export default function Manutence() {
             Consertar
           </button>
         </div>
-
-        {/* Para depuração */}
-        <pre>{JSON.stringify(details, null, 2)}</pre>
       </div>
     </div>
   );
