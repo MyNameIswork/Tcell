@@ -9,7 +9,6 @@ import Dashboard from "./pages/admin/Dashboard";
 import Login from "./pages/admin/Login";
 import Manutence from "./pages/Manutence";
 import LinksFiles from "./pages/LinksFiles";
-import Television from "./pages/Television";
 export default function App() {
   return (
     <BrowserRouter>
@@ -19,7 +18,6 @@ export default function App() {
           <Route path="/sobre" element={<About />} />
           <Route path="/loja" element={<Store />} />
           <Route path="/programas-links" element={<LinksFiles />} />
-          <Route path="/assinatura-de-tv" element={<Television />} />
           <Route path="/reparo" element={<Manutence />} />
           <Route path="*" element={<EmptyPage />} />
         </Route>

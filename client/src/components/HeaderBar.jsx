@@ -25,9 +25,6 @@ export default function HeaderBar() {
               <Link to="/programas-links">Programas e Links</Link>
             </li>
             <li>
-              <Link to="/assinatura-de-tv">Televisão</Link>
-            </li>
-            <li>
               <Link to="/reparo">Manutenção</Link>
             </li>
             <li>
