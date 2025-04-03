@@ -16,8 +16,8 @@ export default function Banner({ images }) {
   }, [images]);
 
   return (
-    <section className="w-full max-w-full md:h-[600px] overflow-hidden rounded-2xl">
-      <div className="w-full h-full flex justify-center items-center">
+    <section className="w-full max-w-full md:h-auto overflow-hidden rounded-2xl">
+      <div className="w-full h-auto flex justify-center items-center">
         <Swiper
           ref={swiperRef}
           modules={[Navigation, Autoplay]}
