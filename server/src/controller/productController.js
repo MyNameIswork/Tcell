@@ -117,10 +117,14 @@ export const uploadImgProduct = async (req, res) => {
                 .json({ error: "Você não tem permissão para prosseguir!" });
         }
         const productExist = await productModel.findById(productId);
-        if (!productExist) {
+        if (
+            !productExist ||
+            !productExist.photos ===
+                "https://res.cloudinary.com/dl2ss9ya0/image/upload/v1741048415/products/pzwert9hiwwgf744anna.webp"
+        ) {
             return res
                 .status(400)
-                .json({ error: "Não foi possível localizar o produto." });
+                .json({ error: "Não foi possível alterar a foto" });
         }
         // Verifica se a imagem foi enviada
         if (!req.file) {
@@ -136,10 +140,14 @@ export const uploadImgProduct = async (req, res) => {
 
         // A URL da imagem será armazenada na variável `result.secure_url`
         const newImage = result.secure_url;
-
         await productModel.findByIdAndUpdate(
             productId,
-            { $push: { photos: newImage } },
+            {
+                $pull: {
+                    photos: "https://res.cloudinary.com/dl2ss9ya0/image/upload/v1741048415/products/pzwert9hiwwgf744anna.webp",
+                },
+                $push: { photos: newImage },
+            },
             { new: true }
         );
         return res.status(200).json({ msg: "Foto adicionada com sucesso!" });
