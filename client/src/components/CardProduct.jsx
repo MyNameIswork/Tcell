@@ -2,6 +2,15 @@ import React from "react";
 import { IoCart } from "react-icons/io5";
 
 export default function CardProduct({ product }) {
+  // Criando a mensagem para o WhatsApp
+  const message = `Olá! Gostaria de comprar o produto "${
+    product.product
+  }" por R$ ${product.price.toFixed(2).replace(".", ",")}.`;
+  const whatsappNumber = "5521984940065"; // Coloque o número no formato internacional, sem "+" e sem espaços
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    message
+  )}`;
+
   return (
     <div
       key={product._id}
@@ -24,10 +33,15 @@ export default function CardProduct({ product }) {
         >
           {product.product}
         </h2>
-        <button className="bg-black flex items-center justify-center gap-1 text-zinc-100 font-bold px-3 py-1 w-full rounded-full">
+        <a
+          href={whatsappLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-black flex items-center justify-center gap-1 text-zinc-100 font-bold px-3 py-1 w-full rounded-full"
+        >
           <IoCart />
           Comprar
-        </button>
+        </a>
       </div>
     </div>
   );

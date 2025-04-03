@@ -90,8 +90,8 @@ export default function Home() {
         </div>
         <Whatsapp
           title={"Fale Conosco"}
-          contact={"21993747471"}
-          message={"Tudo Ok"}
+          contact={"21984940065"}
+          message={"Estou com uma dúvida"}
         />
       </main>
     </Loading>
