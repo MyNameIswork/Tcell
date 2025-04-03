@@ -125,7 +125,6 @@ export const uploadImgProduct = async (req, res) => {
 
         // Verifica se o arquivo foi enviado corretamente
         if (!req.file) {
-            console.log("Arquivo não foi enviado:", req.body, req.files);
             return res
                 .status(400)
                 .json({ error: "Nenhuma imagem foi enviada!" });
@@ -148,20 +147,17 @@ export const uploadImgProduct = async (req, res) => {
         const result = await streamUpload(req.file.buffer);
         const newImage = result.secure_url;
 
-        // Remove a imagem padrão, se ainda existir
-        const defaultImage =
-            "https://res.cloudinary.com/dl2ss9ya0/image/upload/v1741048415/products/pzwert9hiwwgf744anna.webp";
-
-        if (productExist.photos.includes(defaultImage)) {
-            await productModel.findByIdAndUpdate(productId, {
-                $pull: { photos: defaultImage },
-            });
-        }
+        // Remove todas as fotos antes de adicionar a nova
+        await productModel.findByIdAndUpdate(productId, {
+            $set: { photos: [] },
+        });
 
         // Adiciona a nova imagem ao array de fotos
-        await productModel.findByIdAndUpdate(productId, {
-            $push: { photos: newImage },
-        });
+        const updatedProduct = await productModel.findByIdAndUpdate(
+            productId,
+            { $push: { photos: newImage } },
+            { new: true }
+        );
 
         return res
             .status(200)
