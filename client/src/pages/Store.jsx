@@ -58,7 +58,7 @@ export default function Store() {
         </div>
       </section>
       <section>
-        <div className="flex flex-1 p-2 gap-2">
+        <div className="flex flex-1 md:flex-row flex-col p-2 gap-2">
           <FilterProduct />
           <div className="grid md:grid-cols-4 grid-cols-1 flex-wrap gap-2 w-full">
             {products &&
