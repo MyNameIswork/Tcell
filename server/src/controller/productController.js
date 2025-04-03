@@ -44,7 +44,7 @@ export const listLimitedProducts = async (req, res) => {
             });
         }
 
-        const limit = 15;
+        const limit = 500;
         const skip = (page - 1) * limit; // Calcula quantos produtos pular
 
         const products = await productModel
