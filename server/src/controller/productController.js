@@ -110,36 +110,45 @@ export const listProducts = async (req, res) => {
 export const uploadImgProduct = async (req, res) => {
     try {
         const { productId, adminId } = req.body;
+
+        // Verifica se o admin existe e tem permissão
         const isAdmin = await userModel.findById(adminId);
         if (!isAdmin || isAdmin.role !== "admin") {
-            return res
-                .status(400)
-                .json({ error: "Você não tem permissão para prosseguir!" });
+            return res.status(403).json({ error: "Você não tem permissão!" });
         }
+
+        // Verifica se o produto existe
         const productExist = await productModel.findById(productId);
-        if (
-            !productExist ||
-            !productExist.photos ===
-                "https://res.cloudinary.com/dl2ss9ya0/image/upload/v1741048415/products/pzwert9hiwwgf744anna.webp"
-        ) {
-            return res
-                .status(400)
-                .json({ error: "Não foi possível alterar a foto" });
+        if (!productExist) {
+            return res.status(404).json({ error: "Produto não encontrado!" });
         }
-        // Verifica se a imagem foi enviada
+
+        // Verifica se o arquivo foi enviado corretamente
         if (!req.file) {
+            console.log("Arquivo não foi enviado:", req.body, req.files);
             return res
                 .status(400)
                 .json({ error: "Nenhuma imagem foi enviada!" });
         }
 
         // Faz o upload da imagem para o Cloudinary
-        const result = await cloudinary.uploader.upload(req.file.path, {
-            folder: "products", // Pasta onde a imagem será salva
-        });
+        const streamUpload = (fileBuffer) => {
+            return new Promise((resolve, reject) => {
+                const stream = cloudinary.uploader.upload_stream(
+                    { folder: "products" },
+                    (error, result) => {
+                        if (result) resolve(result);
+                        else reject(error);
+                    }
+                );
+                stream.end(fileBuffer);
+            });
+        };
 
-        // A URL da imagem será armazenada na variável `result.secure_url`
+        const result = await streamUpload(req.file.buffer);
         const newImage = result.secure_url;
+
+        // Atualiza o produto removendo a imagem padrão e adicionando a nova
         await productModel.findByIdAndUpdate(
             productId,
             {
@@ -150,7 +159,10 @@ export const uploadImgProduct = async (req, res) => {
             },
             { new: true }
         );
-        return res.status(200).json({ msg: "Foto adicionada com sucesso!" });
+
+        return res
+            .status(200)
+            .json({ msg: "Foto adicionada com sucesso!", imageUrl: newImage });
     } catch (error) {
         return res.status(500).json({
             error: "Não foi possível adicionar uma imagem no produto.",
