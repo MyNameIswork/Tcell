@@ -32,10 +32,10 @@ export default function HeaderBar() {
             </li>
           </ol>
         </div>
-        <div className="flex justify-center items-center gap-3">
+        {/*<div className="flex justify-center items-center gap-3">
           <IoIosSearch />
           <IoCart />
-        </div>
+        </div>*/}
       </div>
     </header>
   );

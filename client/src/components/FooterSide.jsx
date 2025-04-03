@@ -41,7 +41,7 @@ export default function FooterSide() {
             <h2 className="font-bold text-xl">Contato</h2>
             <ol className="flex md:items-start items-center text-sm text-zinc-700 flex-col">
               <li>Celular/Whatsapp: (21) 98494-0065</li>
-              <li>Email: Tcell@tcellcelulares.com</li>
+              <li>Email: tcell@tcellcelulares.com</li>
             </ol>
           </div>
         </div>
