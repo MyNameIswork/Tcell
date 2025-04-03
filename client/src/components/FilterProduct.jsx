@@ -53,7 +53,7 @@ const petShopCategories = [
 
 export default function FilterProduct() {
   return (
-    <aside className="w-[350px] flex-grow-0 border border-zinc-200 rounded-2xl p-3 flex flex-col gap-3">
+    <aside className="md:w-[350px] w-full md:flex-grow-0 border border-zinc-200 rounded-2xl p-3 flex flex-col gap-3">
       <div className="flex flex-col gap-3 justify-center items-center">
         <div className="flex justify-center items-center">
           <div className="flex items-center">
