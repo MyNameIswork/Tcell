@@ -107,6 +107,50 @@ export const listProducts = async (req, res) => {
     }
 };
 
+export const uploadImgProduct = async (req, res) => {
+    try {
+        const { productId, adminId } = req.body;
+        const isAdmin = await userModel.findById(adminId);
+        if (!isAdmin || isAdmin.role !== "admin") {
+            return res
+                .status(400)
+                .json({ error: "Você não tem permissão para prosseguir!" });
+        }
+        const productExist = await productModel.findById(productId);
+        if (!productExist) {
+            return res
+                .status(400)
+                .json({ error: "Não foi possível localizar o produto." });
+        }
+        // Verifica se a imagem foi enviada
+        if (!req.file) {
+            return res
+                .status(400)
+                .json({ error: "Nenhuma imagem foi enviada!" });
+        }
+
+        // Faz o upload da imagem para o Cloudinary
+        const result = await cloudinary.uploader.upload(req.file.path, {
+            folder: "products", // Pasta onde a imagem será salva
+        });
+
+        // A URL da imagem será armazenada na variável `result.secure_url`
+        const newImage = result.secure_url;
+
+        await productModel.findByIdAndUpdate(
+            productId,
+            { $push: { photos: newImage } },
+            { new: true }
+        );
+        return res.status(200).json({ msg: "Foto adicionada com sucesso!" });
+    } catch (error) {
+        return res.status(500).json({
+            error: "Não foi possível adicionar uma imagem no produto.",
+            details: error.message,
+        });
+    }
+};
+
 /*export const createProduct = async (
     req,
     res
