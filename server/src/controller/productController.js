@@ -148,17 +148,20 @@ export const uploadImgProduct = async (req, res) => {
         const result = await streamUpload(req.file.buffer);
         const newImage = result.secure_url;
 
-        // Atualiza o produto removendo a imagem padrão e adicionando a nova
-        await productModel.findByIdAndUpdate(
-            productId,
-            {
-                $pull: {
-                    photos: "https://res.cloudinary.com/dl2ss9ya0/image/upload/v1741048415/products/pzwert9hiwwgf744anna.webp",
-                },
-                $push: { photos: newImage },
-            },
-            { new: true }
-        );
+        // Remove a imagem padrão, se ainda existir
+        const defaultImage =
+            "https://res.cloudinary.com/dl2ss9ya0/image/upload/v1741048415/products/pzwert9hiwwgf744anna.webp";
+
+        if (productExist.photos.includes(defaultImage)) {
+            await productModel.findByIdAndUpdate(productId, {
+                $pull: { photos: defaultImage },
+            });
+        }
+
+        // Adiciona a nova imagem ao array de fotos
+        await productModel.findByIdAndUpdate(productId, {
+            $push: { photos: newImage },
+        });
 
         return res
             .status(200)
