@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { GrConfigure } from "react-icons/gr";
+
 const listBrand = [
   "Nokia",
   "OnePlus",
@@ -23,38 +24,14 @@ export default function Manutence() {
   const [manutenceOptions, setManutenceOptions] = useState([]);
   const [models, setModels] = useState([]); // Array de { model, price }
   const [selectedManutence, setSelectedManutence] = useState("");
-  const [details, setDetails] = useState({
-    brand: "",
-    manutence: "",
-    models: "",
-  });
 
-  console.log("Details: ", details);
-
-  // Atualiza o estado details
+  // Atualiza as opções ao selecionar marca e manutenção
   useEffect(() => {
-    setDetails({
-      brand: brand,
-      manutence: manutence,
-      models: selectedManutence,
-    });
-  }, [brand, manutence, selectedManutence]);
-
-  // Fetch quando brand muda
-  useEffect(() => {
-    if (brand) {
-      fetchManutence();
-    }
-    if (manutence) {
-      fetchModels();
-    }
+    if (brand) fetchManutence();
   }, [brand]);
 
-  // Fetch quando manutence muda
   useEffect(() => {
-    if (manutence) {
-      fetchModels();
-    }
+    if (manutence) fetchModels();
   }, [manutence]);
 
   const fetchManutence = async () => {
@@ -66,7 +43,7 @@ export default function Manutence() {
       setManutenceOptions(list);
       setManutence(list.length > 0 ? list[0].manutence : "");
     } catch (error) {
-      console.error("Erro ao buscar manutence:", error.message);
+      console.error("Erro ao buscar manutenção:", error.message);
     }
   };
 
@@ -76,14 +53,32 @@ export default function Manutence() {
         `https://tcellecommerce.onrender.com/api/v1/manutence/list/models?brand=${brand}&manutence=${manutence}`
       );
       const list = response.data.list || [];
-      // Extrai o array models do primeiro documento, garantindo que seja um array
       const modelList =
         list.length > 0 && Array.isArray(list[0].models) ? list[0].models : [];
-      console.log("Modelos extraídos:", modelList); // Para depuração
       setModels(modelList);
     } catch (error) {
       console.error("Erro ao buscar modelos:", error.message);
     }
+  };
+
+  // Função para enviar mensagem no WhatsApp
+  const handleSendWhatsApp = () => {
+    if (!brand || !manutence || !selectedManutence) {
+      alert("Por favor, selecione todas as opções antes de continuar.");
+      return;
+    }
+
+    const message = `Olá! Gostaria de solicitar um conserto para:
+🔹 *Marca:* ${brand}
+🔹 *Serviço:* ${manutence}
+🔹 *Modelo:* ${selectedManutence}`;
+
+    const whatsappNumber = "5521984940065"; // Substituir pelo número real
+    const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+      message
+    )}`;
+
+    window.open(whatsappLink, "_blank");
   };
 
   return (
@@ -93,7 +88,7 @@ export default function Manutence() {
           Conserte o seu aparelho
         </h1>
         <p className="text-pretty text-zinc-700 font-light text-center">
-          Faça a troca da tela, bateria do seu celular, Ipad ou tablet
+          Faça a troca da tela, bateria do seu celular, iPad ou tablet
         </p>
       </div>
       <div className="w-auto p-3 rounded-2xl flex flex-col gap-2 justify-center items-center">
@@ -147,7 +142,10 @@ export default function Manutence() {
         )}
 
         <div>
-          <button className="px-3 py-1 rounded-md bg-black text-white font-bold flex justify-center items-center gap-1">
+          <button
+            onClick={handleSendWhatsApp}
+            className="px-3 py-1 rounded-md bg-black text-white font-bold flex justify-center items-center gap-1"
+          >
             <GrConfigure />
             Consertar
           </button>
