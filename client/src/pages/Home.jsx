@@ -82,23 +82,12 @@ export default function Home() {
             products.length > 0 &&
             products.map((item) => <CardProduct product={item} />)}
         </div>
-        <div className="flex justify-center items-center flex-wrap gap-2 md:w-3/4 w-full">
-          {Array.from({ length: 2 }).map((_, index) => (
-            <div key={index} className="md:h-[300px] flex-grow rounded-2xl">
-              <img
-                className="aspect-video md:h-full w-full object-cover rounded-2xl"
-                src="https://images.pexels.com/photos/18861233/pexels-photo-18861233/free-photo-of-clique-no-matterhorn.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                alt=""
-              />
-            </div>
-          ))}
-        </div>
+        <Banner images={bannerTwo} />
         <div className="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-2 md:w-3/4 w-full">
           {products &&
             products.length > 0 &&
             products.map((item) => <CardProduct product={item} />)}
         </div>
-        <Banner images={bannerTwo} />
         <Whatsapp
           title={"Fale Conosco"}
           contact={"21993747471"}
