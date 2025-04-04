@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { IoMdDownload } from "react-icons/io";
+import api from "../api/api";
 
 const listDevices = ["Pc", "Impressora", "Celular"];
 
@@ -33,13 +34,11 @@ export default function LinksFiles() {
       console.error("Não foi possível mostrar os links", error.message);
     }
   };
-
+  //https://tcellecommerce.onrender.com
   const fetchFiles = async () => {
     // Removed unused event parameter
     try {
-      const response = await axios.get(
-        `https://tcellecommerce.onrender.com/api/v1/file/list?device=${device}`
-      );
+      const response = await api.get(`/api/v1/file/list?device=${device}`);
       setFiles(response.data.list);
     } catch (error) {
       console.error("Não foi possível mostrar os arquivos", error.message);

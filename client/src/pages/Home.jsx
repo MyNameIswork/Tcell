@@ -11,8 +11,8 @@ import BannerThree from "../assets/img/Banner-servicos-1.jpg";
 import ImageBannerOne from "../assets/img/Banner-8.jpg";
 import ImageBannerTwo from "../assets/img/banner-16.jpg";
 import ImageBannerThree from "../assets/img/Banner-servicos-1.jpg";
-//import api from "../api/api";
-import axios from "axios";
+import api from "../api/api";
+//import axios from "axios";
 import Loading from "../components/Loading";
 
 export default function Home() {
@@ -55,9 +55,7 @@ export default function Home() {
 
   const handleDataProduct = async () => {
     try {
-      const response = await axios.get(
-        "https://tcellecommerce.onrender.com/api/v1/product/store/1"
-      );
+      const response = await api.get("/api/v1/product/store/1");
 
       if (!response.data.list || response.data.list.length === 0) {
         console.warn("Nenhum produto encontrado.");

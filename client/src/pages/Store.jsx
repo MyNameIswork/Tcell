@@ -8,6 +8,7 @@ import BannerTwo from "../assets/img/Point-Mini-Cupom.jpg";
 import BannerThree from "../assets/img/Banner-servicos-1.jpg";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import api from "../api/api";
 
 const bannerOne = [
   {
@@ -33,9 +34,7 @@ export default function Store() {
 
   const handleDataProduct = async () => {
     try {
-      const response = await axios.get(
-        "https://tcellecommerce.onrender.com/api/v1/product/store/1"
-      );
+      const response = await api.get("/api/v1/product/store/1");
 
       if (!response.data.list || response.data.list.length === 0) {
         console.warn("Nenhum produto encontrado.");
