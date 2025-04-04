@@ -27,11 +27,23 @@ export default function Manutence() {
   const [selectedPrice, setSelectedPrice] = useState(null);
 
   useEffect(() => {
-    if (brand) fetchManutence();
+    if (brand) {
+      setManutence(""); // Resetar manutenção
+      setManutenceOptions([]);
+      setModels([]); // Resetar modelos
+      setSelectedModel("");
+      setSelectedPrice(null);
+      fetchManutence();
+    }
   }, [brand]);
 
   useEffect(() => {
-    if (manutence) fetchModels();
+    if (manutence) {
+      setModels([]); // Resetar modelos ao trocar manutenção
+      setSelectedModel("");
+      setSelectedPrice(null);
+      fetchModels();
+    }
   }, [manutence]);
 
   const fetchManutence = async () => {
