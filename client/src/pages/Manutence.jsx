@@ -23,9 +23,9 @@ export default function Manutence() {
   const [manutence, setManutence] = useState("");
   const [manutenceOptions, setManutenceOptions] = useState([]);
   const [models, setModels] = useState([]); // Array de { model, price }
-  const [selectedManutence, setSelectedManutence] = useState("");
+  const [selectedModel, setSelectedModel] = useState("");
+  const [selectedPrice, setSelectedPrice] = useState(null);
 
-  // Atualiza as opções ao selecionar marca e manutenção
   useEffect(() => {
     if (brand) fetchManutence();
   }, [brand]);
@@ -61,17 +61,26 @@ export default function Manutence() {
     }
   };
 
+  // Atualiza o modelo e define o preço
+  const handleModelChange = (e) => {
+    const modelName = e.target.value;
+    setSelectedModel(modelName);
+    const modelData = models.find((item) => item.model === modelName);
+    setSelectedPrice(modelData ? modelData.price : null);
+  };
+
   // Função para enviar mensagem no WhatsApp
   const handleSendWhatsApp = () => {
-    if (!brand || !manutence || !selectedManutence) {
+    if (!brand || !manutence || !selectedModel) {
       alert("Por favor, selecione todas as opções antes de continuar.");
       return;
     }
 
     const message = `Olá! Gostaria de solicitar um conserto para:
-🔹 *Marca:* ${brand}
-🔹 *Serviço:* ${manutence}
-🔹 *Modelo:* ${selectedManutence}`;
+*Marca:* ${brand}
+*Serviço:* ${manutence}
+*Modelo:* ${selectedModel}
+*Preço:* R$ ${selectedPrice?.toFixed(2) || "N/A"}`;
 
     const whatsappNumber = "5521984940065"; // Substituir pelo número real
     const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
@@ -126,9 +135,9 @@ export default function Manutence() {
 
         {models.length > 0 && (
           <select
-            value={selectedManutence}
+            value={selectedModel}
             className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center outline-none"
-            onChange={(e) => setSelectedManutence(e.target.value)}
+            onChange={handleModelChange}
           >
             <option value="" disabled>
               Selecione um modelo
@@ -139,6 +148,12 @@ export default function Manutence() {
               </option>
             ))}
           </select>
+        )}
+
+        {selectedPrice !== null && (
+          <span className="text-lg font-bold">
+            Preço: R$ {selectedPrice.toFixed(2)}
+          </span>
         )}
 
         <div>

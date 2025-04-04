@@ -107,7 +107,9 @@ export default function LinksFiles() {
                 value={device}
                 onChange={(e) => setDevice(e.target.value)}
               >
-                <option value="">Selecione um dispositivo</option>
+                <option value="" disabled>
+                  Selecione um dispositivo
+                </option>
                 {listDevices.map((deviceItem, index) => (
                   <option key={index} value={deviceItem}>
                     {deviceItem}
