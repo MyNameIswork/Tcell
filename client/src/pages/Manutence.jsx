@@ -8,7 +8,7 @@ const listBrand = [
   "Honor",
   "Realme",
   "Infinix",
-  "Xiaomi",
+  //"Xiaomi",
   "Apple",
   "Samsung",
   "Motorola",
