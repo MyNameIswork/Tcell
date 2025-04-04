@@ -65,6 +65,7 @@ export const enumManutenceBrand = [
     "Xiaomi",
     "Apple",
     "Samsung",
+    "samsung",
     "Motorola",
     "LG",
     "MI",
