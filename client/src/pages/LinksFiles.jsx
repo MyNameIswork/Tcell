@@ -26,9 +26,7 @@ export default function LinksFiles() {
   const fetchLinks = async () => {
     // Removed unused event parameter
     try {
-      const response = await axios.get(
-        "https://tcellecommerce.onrender.com/api/v1/link/list"
-      );
+      const response = await api.get("/api/v1/link/list");
       setLinks(response.data.list);
     } catch (error) {
       console.error("Não foi possível mostrar os links", error.message);
