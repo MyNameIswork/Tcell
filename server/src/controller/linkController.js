@@ -5,7 +5,7 @@ import userModel from "../models/userModel.js";
 
 export const listLinks = async (req, res) => {
     try {
-        const links = await linkModel.find().select("name links");
+        const links = await linkModel.find().select("name link");
         if (links.length < 1) {
             return res.status(400).json({ error: "Não achamos nenhum link" });
         }
