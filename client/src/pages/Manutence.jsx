@@ -93,7 +93,7 @@ export default function Manutence() {
 *Marca:* ${brand}
 *Serviço:* ${manutence}
 *Modelo:* ${selectedModel}
-*Preço:* R$ ${selectedPrice?.toFixed(2) || "N/A"}`;
+*Preço:* R$ ${selectedPrice?.toFixed(2).replace(".", ",") || "N/A"}`;
 
     const whatsappNumber = "5521984940065"; // Substituir pelo número real
     const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
@@ -165,7 +165,7 @@ export default function Manutence() {
 
         {selectedPrice !== null && (
           <span className="text-lg font-bold">
-            Preço: R$ {selectedPrice.toFixed(2)}
+            Preço: R$ {selectedPrice.toFixed(2).replace(".", ",")}
           </span>
         )}
 
