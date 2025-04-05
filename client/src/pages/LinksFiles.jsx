@@ -81,7 +81,6 @@ export default function LinksFiles() {
                     className="text-center p-3 rounded-md border border-zinc-200"
                   >
                     <h3 className="font-medium text-lg">{item.name}</h3>
-                    <span className="text-sm font-light">{item.link}</span>
                     <a
                       href={item.link}
                       target="_blank"
