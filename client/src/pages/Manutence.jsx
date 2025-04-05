@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { GrConfigure } from "react-icons/gr";
+import api from "../api/api";
 
 const listBrand = [
   "Nokia",
@@ -48,8 +49,8 @@ export default function Manutence() {
 
   const fetchManutence = async () => {
     try {
-      const response = await axios.get(
-        `https://tcellecommerce.onrender.com/api/v1/manutence/list/manutence?brand=${brand}`
+      const response = await api.get(
+        `/api/v1/manutence/list/manutence?brand=${brand}`
       );
       const list = response.data.list || [];
       setManutenceOptions(list);
@@ -61,8 +62,8 @@ export default function Manutence() {
 
   const fetchModels = async () => {
     try {
-      const response = await axios.get(
-        `https://tcellecommerce.onrender.com/api/v1/manutence/list/models?brand=${brand}&manutence=${manutence}`
+      const response = await api.get(
+        `/api/v1/manutence/list/models?brand=${brand}&manutence=${manutence}`
       );
       const list = response.data.list || [];
       const modelList =
