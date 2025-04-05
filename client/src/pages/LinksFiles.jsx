@@ -82,13 +82,14 @@ export default function LinksFiles() {
                   >
                     <h3 className="font-medium text-lg">{item.name}</h3>
                     <span className="text-sm font-light">{item.link}</span>
-                    <Link
-                      to={item.link}
+                    <a
+                      href={item.link}
                       target="_blank"
+                      rel="noopener noreferrer"
                       className="font-medium text-lg text-blue-500 hover:underline"
                     >
                       Acessar Link
-                    </Link>
+                    </a>
                   </div>
                 ))}
               </div>
@@ -123,14 +124,15 @@ export default function LinksFiles() {
                       className="flex justify-between items-center gap-2"
                     >
                       <h3 className="font-medium text-lg">{item.name}</h3>
-                      <Link
+                      <a
                         className="px-2 py-1 rounded-md bg-black text-white font-bold flex items-center gap-1 whitespace-nowrap"
-                        to={item.link}
+                        href={item.link}
                         target="_blank"
+                        rel="noopener noreferrer"
                       >
                         <IoMdDownload />
                         Baixar
-                      </Link>
+                      </a>
                     </div>
                   ))}
                 </div>
