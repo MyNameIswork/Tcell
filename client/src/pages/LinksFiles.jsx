@@ -28,6 +28,7 @@ export default function LinksFiles() {
     try {
       const response = await api.get("/api/v1/link/list");
       setLinks(response.data.list);
+      console.log(links);
     } catch (error) {
       console.error("Não foi possível mostrar os links", error.message);
     }
