@@ -74,12 +74,13 @@ export default function LinksFiles() {
           {selectedOption === "Links" ? (
             links.length > 0 ? (
               <div className="flex justify-center items-center flex-wrap gap-2">
-                {links.map((item, index) => (
+                {links.map((item) => (
                   <div
-                    key={index}
+                    key={item._id}
                     className="text-center p-3 rounded-md border border-zinc-200"
                   >
                     <h3 className="font-medium text-lg">{item.name}</h3>
+                    <span className="text-sm font-light">{item.link}</span>
                     <Link
                       to={item.link}
                       target="_blank"
