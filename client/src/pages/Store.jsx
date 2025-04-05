@@ -58,8 +58,8 @@ export default function Store() {
       </section>
       <section>
         <div className="flex flex-1 md:flex-row flex-col p-2 gap-2">
-          <FilterProduct />
-          <div className="grid md:grid-cols-4 grid-cols-1 flex-wrap gap-2 w-full">
+          {/*<FilterProduct />*/}
+          <div className="grid lg:grid-cols-5 md:grid-cols-4 grid-cols-1 flex-wrap gap-2 w-full">
             {products &&
               products.length > 0 &&
               products.map((item) => <CardProduct product={item} />)}
