@@ -1,5 +1,5 @@
 import "dotenv/config";
-console.log("Front-end: ", process.env.FRONT_URl);
+console.log("Front-end: ", process.env.FRONT_URL);
 export const corsConfig = {
     origin: [
         "https://tcellcelulares.com",

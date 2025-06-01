@@ -107,6 +107,17 @@ export const listProducts = async (req, res) => {
     }
 };
 
+export const listDigital = async (req, res) => {
+    try {
+        console.log("Params: ", req.params.type);
+    } catch (error) {
+        return res.status(500).json({
+            error: "Não foi possível te mostrar os produtos digitais",
+            details: error.message,
+        });
+    }
+};
+
 export const uploadImgProduct = async (req, res) => {
     try {
         const { productId, adminId } = req.body;

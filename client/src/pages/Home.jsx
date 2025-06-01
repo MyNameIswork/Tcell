@@ -30,7 +30,7 @@ export default function Home() {
     },
     {
       photo: BannerThree,
-      link: "https://swiperjs.com/get-started",
+      link: "https://wa.me/5521964424229?text=A%20tela%20do%20meu%20celular%20quebrou.%20Preciso%20trocar!",
     },
   ];
 
