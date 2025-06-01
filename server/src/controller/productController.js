@@ -109,7 +109,29 @@ export const listProducts = async (req, res) => {
 
 export const listDigital = async (req, res) => {
     try {
-        console.log("Params: ", req.params.type);
+        const productType = req.params.type;
+        if (!productType || productType !== "digital") {
+            return res
+                .status(400)
+                .json({
+                    error: "Não foi possível receber o tipo de produto correto.",
+                });
+        }
+
+        const searchProduct = await productModel.find({
+            mode: "Digital",
+            blocked: false,
+        });
+        if (!searchProduct) {
+            return res.status(400).json({
+                error: "Não foi possível localizar todos os produtos digitais",
+            });
+        }
+
+        return res.status(200).json({
+            msg: "Aqui está os produtos digitais",
+            list: searchProduct,
+        });
     } catch (error) {
         return res.status(500).json({
             error: "Não foi possível te mostrar os produtos digitais",
