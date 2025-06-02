@@ -45,6 +45,9 @@ export default function Store() {
     try {
       const response = await api.get("/api/v1/product/store/1");
       const data = response.data.list || [];
+
+      console.log("Produtos carregados:", data); // 👈 Verifique o nome correto aqui
+
       setProducts(data);
 
       const allCategories = [
@@ -60,18 +63,24 @@ export default function Store() {
   const handleFilter = () => {
     let temp = [...products];
 
+    // Busca segura com fallback
     if (search) {
-      temp = temp.filter(
-        (p) => p?.name && p.name.toLowerCase().includes(search.toLowerCase())
-      );
+      temp = temp.filter((p) => {
+        const name = p?.name || p?.title || p?.nome || "";
+        return name.toLowerCase().includes(search.toLowerCase());
+      });
     }
 
     if (priceMin) {
-      temp = temp.filter((p) => parseFloat(p?.price) >= parseFloat(priceMin));
+      temp = temp.filter(
+        (p) => parseFloat(p?.price || 0) >= parseFloat(priceMin)
+      );
     }
 
     if (priceMax) {
-      temp = temp.filter((p) => parseFloat(p?.price) <= parseFloat(priceMax));
+      temp = temp.filter(
+        (p) => parseFloat(p?.price || 0) <= parseFloat(priceMax)
+      );
     }
 
     if (selectedCategory) {
@@ -86,7 +95,7 @@ export default function Store() {
         temp.sort((a, b) => parseFloat(b.price) - parseFloat(a.price));
         break;
       default:
-        break; // "novidades" ou sem ordenação específica
+        break;
     }
 
     setFiltered(temp);
@@ -99,7 +108,7 @@ export default function Store() {
       </section>
 
       <section className="flex flex-col md:flex-row gap-4 p-4">
-        {/* Sidebar de Filtro */}
+        {/* Filtro lateral */}
         <aside className="w-full md:w-1/4 border rounded-md p-4 shadow-sm bg-white">
           <h2 className="text-lg font-semibold mb-4">Filtrar</h2>
 
@@ -151,7 +160,7 @@ export default function Store() {
           </div>
         </aside>
 
-        {/* Lista de Produtos */}
+        {/* Lista de produtos */}
         <div className="w-full md:w-3/4">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-xl font-semibold">Produtos</h2>
