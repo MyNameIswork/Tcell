@@ -1,4 +1,3 @@
-import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { GrConfigure } from "react-icons/gr";
 import api from "../api/api";
@@ -9,7 +8,6 @@ const listBrand = [
   "Honor",
   "Realme",
   "Infinix",
-  //"Xiaomi",
   "Apple",
   "Samsung",
   "Motorola",
@@ -23,58 +21,60 @@ export default function Manutence() {
   const [brand, setBrand] = useState("");
   const [manutence, setManutence] = useState("");
   const [manutenceOptions, setManutenceOptions] = useState([]);
-  const [models, setModels] = useState([]); // Array de { model, price }
+  const [models, setModels] = useState([]);
   const [selectedModel, setSelectedModel] = useState("");
   const [selectedPrice, setSelectedPrice] = useState(null);
 
   useEffect(() => {
     if (brand) {
-      setManutence(""); // Resetar manutenção
-      setManutenceOptions([]);
-      setModels([]); // Resetar modelos
-      setSelectedModel("");
-      setSelectedPrice(null);
+      resetFields();
       fetchManutence();
     }
   }, [brand]);
 
   useEffect(() => {
     if (manutence) {
-      setModels([]); // Resetar modelos ao trocar manutenção
+      setModels([]);
       setSelectedModel("");
       setSelectedPrice(null);
       fetchModels();
     }
   }, [manutence]);
 
+  const resetFields = () => {
+    setManutence("");
+    setManutenceOptions([]);
+    setModels([]);
+    setSelectedModel("");
+    setSelectedPrice(null);
+  };
+
   const fetchManutence = async () => {
     try {
-      const response = await api.get(
+      const res = await api.get(
         `/api/v1/manutence/list/manutence?brand=${brand}`
       );
-      const list = response.data.list || [];
+      const list = res.data.list || [];
       setManutenceOptions(list);
       setManutence(list.length > 0 ? list[0].manutence : "");
-    } catch (error) {
-      console.error("Erro ao buscar manutenção:", error.message);
+    } catch (err) {
+      console.error("Erro ao buscar manutenção:", err.message);
     }
   };
 
   const fetchModels = async () => {
     try {
-      const response = await api.get(
+      const res = await api.get(
         `/api/v1/manutence/list/models?brand=${brand}&manutence=${manutence}`
       );
-      const list = response.data.list || [];
-      const modelList =
-        list.length > 0 && Array.isArray(list[0].models) ? list[0].models : [];
+      const list = res.data.list || [];
+      const modelList = Array.isArray(list[0]?.models) ? list[0].models : [];
       setModels(modelList);
-    } catch (error) {
-      console.error("Erro ao buscar modelos:", error.message);
+    } catch (err) {
+      console.error("Erro ao buscar modelos:", err.message);
     }
   };
 
-  // Atualiza o modelo e define o preço
   const handleModelChange = (e) => {
     const modelName = e.target.value;
     setSelectedModel(modelName);
@@ -82,7 +82,6 @@ export default function Manutence() {
     setSelectedPrice(modelData ? modelData.price : null);
   };
 
-  // Função para enviar mensagem no WhatsApp
   const handleSendWhatsApp = () => {
     if (!brand || !manutence || !selectedModel) {
       alert("Por favor, selecione todas as opções antes de continuar.");
@@ -95,87 +94,94 @@ export default function Manutence() {
 *Modelo:* ${selectedModel}
 *Preço:* R$ ${selectedPrice?.toFixed(2).replace(".", ",") || "N/A"}`;
 
-    const whatsappNumber = "5521984940065"; // Substituir pelo número real
+    const whatsappNumber = "5521984940065";
     const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       message
     )}`;
-
     window.open(whatsappLink, "_blank");
   };
 
   return (
-    <div className="flex flex-1 justify-center items-center flex-col md:gap-5 gap-3 p-3">
-      <div className="flex flex-col justify-center items-center">
-        <h1 className="font-bold text-4xl text-center outline-none break-words">
-          Conserte o seu aparelho
-        </h1>
-        <p className="text-pretty text-zinc-700 font-light text-center">
-          Faça a troca da tela, bateria do seu celular, iPad ou tablet
-        </p>
-      </div>
-      <div className="w-auto p-3 rounded-2xl flex flex-col gap-2 justify-center items-center">
-        <select
-          value={brand}
-          className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center outline-none"
-          onChange={(e) => setBrand(e.target.value)}
-        >
-          <option value="" disabled>
-            Selecione uma marca
-          </option>
-          {listBrand.map((item, index) => (
-            <option key={index} value={item}>
-              {item}
-            </option>
-          ))}
-        </select>
+    <div className="w-full flex justify-center px-4 py-10">
+      <div className="w-full max-w-lg bg-white border border-gray-200 rounded-2xl p-6 shadow-sm flex flex-col gap-5">
+        <div className="text-center">
+          <h1 className="text-3xl font-bold text-blue-700 mb-2">
+            Conserte seu Aparelho
+          </h1>
+          <p className="text-gray-600 text-base">
+            Troque a tela, bateria ou solicite reparos técnicos com facilidade.
+          </p>
+        </div>
 
-        {manutenceOptions.length > 0 && (
+        <div className="flex flex-col gap-4">
+          {/* Seletor de marca */}
           <select
-            value={manutence}
-            className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center outline-none"
-            onChange={(e) => setManutence(e.target.value)}
+            value={brand}
+            onChange={(e) => setBrand(e.target.value)}
+            className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-gray-700 font-medium"
           >
             <option value="" disabled>
-              Selecione um tipo de manutenção
+              Selecione uma marca
             </option>
-            {manutenceOptions.map((item, index) => (
-              <option key={index} value={item.manutence}>
-                {item.manutence}
+            {listBrand.map((item, i) => (
+              <option key={i} value={item}>
+                {item}
               </option>
             ))}
           </select>
-        )}
 
-        {models.length > 0 && (
-          <select
-            value={selectedModel}
-            className="px-3 py-1 border border-zinc-200 rounded-sm bg-white font-medium hover:cursor-pointer text-center outline-none"
-            onChange={handleModelChange}
-          >
-            <option value="" disabled>
-              Selecione um modelo
-            </option>
-            {models.map((item, index) => (
-              <option key={index} value={item.model}>
-                {item.model}
+          {/* Seletor de manutenção */}
+          {manutenceOptions.length > 0 && (
+            <select
+              value={manutence}
+              onChange={(e) => setManutence(e.target.value)}
+              className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-gray-700 font-medium"
+            >
+              <option value="" disabled>
+                Selecione o tipo de manutenção
               </option>
-            ))}
-          </select>
-        )}
+              {manutenceOptions.map((item, i) => (
+                <option key={i} value={item.manutence}>
+                  {item.manutence}
+                </option>
+              ))}
+            </select>
+          )}
 
-        {selectedPrice !== null && (
-          <span className="text-lg font-bold">
-            Preço: R$ {selectedPrice.toFixed(2).replace(".", ",")}
-          </span>
-        )}
+          {/* Seletor de modelo */}
+          {models.length > 0 && (
+            <select
+              value={selectedModel}
+              onChange={handleModelChange}
+              className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-gray-700 font-medium"
+            >
+              <option value="" disabled>
+                Selecione o modelo
+              </option>
+              {models.map((item, i) => (
+                <option key={i} value={item.model}>
+                  {item.model}
+                </option>
+              ))}
+            </select>
+          )}
 
-        <div>
+          {/* Preço */}
+          {selectedPrice !== null && (
+            <div className="text-center">
+              <span className="text-xl font-bold text-green-600">
+                Preço: R$ {selectedPrice.toFixed(2).replace(".", ",")}
+              </span>
+            </div>
+          )}
+
+          {/* Botão WhatsApp */}
           <button
             onClick={handleSendWhatsApp}
-            className="px-3 py-1 rounded-md bg-black text-white font-bold flex justify-center items-center gap-1"
+            className="mt-2 w-full flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-3 rounded-lg shadow transition-all"
           >
-            <GrConfigure />
-            Consertar
+            <GrConfigure className="text-lg" />
+            Solicitar Conserto via WhatsApp
           </button>
         </div>
       </div>
