@@ -45,9 +45,6 @@ export default function Store() {
     try {
       const response = await api.get("/api/v1/product/store/1");
       const data = response.data.list || [];
-
-      console.log("Produtos carregados:", data); // 👈 Verifique o nome correto aqui
-
       setProducts(data);
 
       const allCategories = [
