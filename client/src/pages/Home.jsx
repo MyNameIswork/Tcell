@@ -26,7 +26,7 @@ export default function Home() {
     },
     {
       photo: BannerTwo,
-      link: "https://images.pexels.com/photos/29078770/pexels-photo-29078770/free-photo-of-caminhante-na-dramatica-paisagem-de-trentino-alto-adige.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      link: "https://www.mercadopago.com.br/ferramentas-para-vender/maquininhas-point/point-mini",
     },
     {
       photo: BannerThree,

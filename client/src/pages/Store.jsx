@@ -15,7 +15,7 @@ const bannerOne = [
   },
   {
     photo: BannerTwo,
-    link: "https://images.pexels.com/photos/29078770/pexels-photo-29078770/free-photo-of-caminhante-na-dramatica-paisagem-de-trentino-alto-adige.jpeg",
+    link: "https://www.mercadopago.com.br/ferramentas-para-vender/maquininhas-point/point-mini",
   },
   {
     photo: BannerThree,
