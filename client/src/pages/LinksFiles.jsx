@@ -1,7 +1,6 @@
-import axios from "axios";
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { IoMdDownload } from "react-icons/io";
+import { FiLink, FiFileText } from "react-icons/fi";
 import api from "../api/api";
 
 const listDevices = ["Pc", "Impressora", "Celular"];
@@ -14,137 +13,144 @@ export default function LinksFiles() {
 
   useEffect(() => {
     fetchLinks();
-  }, [selectedOption]);
+  }, []);
 
   useEffect(() => {
-    if (device) {
-      // Only fetch when device is selected
-      fetchFiles();
-    }
-  }, [selectedOption, device]);
+    if (device) fetchFiles();
+  }, [device]);
 
   const fetchLinks = async () => {
-    // Removed unused event parameter
     try {
       const response = await api.get("/api/v1/link/list");
       setLinks(response.data.list);
-      console.log(links);
     } catch (error) {
-      console.error("Não foi possível mostrar os links", error.message);
+      console.error("Erro ao buscar links", error.message);
     }
   };
-  //https://tcellecommerce.onrender.com
+
   const fetchFiles = async () => {
-    // Removed unused event parameter
     try {
       const response = await api.get(`/api/v1/file/list?device=${device}`);
       setFiles(response.data.list);
     } catch (error) {
-      console.error("Não foi possível mostrar os arquivos", error.message);
+      console.error("Erro ao buscar arquivos", error.message);
     }
   };
 
   return (
-    <div className="flex flex-1 justify-center items-center flex-col md:gap-5 gap-2 md:p-5 p-3">
-      <div className="flex items-center gap-1 p-1 bg-zinc-100 rounded-full">
-        <span
-          className={`px-3 py-1 rounded-full font-semibold text-xl hover:cursor-pointer transition-colors ease-linear duration-150
-            ${
-              selectedOption === "Files"
-                ? "bg-zinc-200"
-                : "bg-zinc-50 hover:bg-zinc-200"
-            }`}
-          onClick={() => setSelectedOption("Files")}
-        >
-          Programas
-        </span>
-        <span
-          className={`px-3 py-1 rounded-full font-semibold text-xl hover:cursor-pointer transition-colors ease-linear duration-150
-            ${
-              selectedOption === "Links"
-                ? "bg-zinc-200"
-                : "bg-zinc-50 hover:bg-zinc-200"
-            }`}
-          onClick={() => setSelectedOption("Links")}
-        >
-          Links
-        </span>
+    <div className="w-full px-4 py-8 flex flex-col items-center gap-6">
+      {/* Título e descrição */}
+      <div className="text-center max-w-2xl">
+        <h2 className="text-3xl font-bold text-blue-700">
+          Links e Arquivos Úteis
+        </h2>
+        <p className="text-gray-600 mt-2 text-base">
+          Aqui você encontra ferramentas, programas e links essenciais como
+          acesso à 2ª via de contas, manuais e utilitários.
+        </p>
       </div>
-      <div className="flex justify-center items-center w-full">
-        <div className="p-3 h-auto md:w-3/4 w-full flex justify-center items-center flex-wrap gap-2">
-          {selectedOption === "Links" ? (
-            links.length > 0 ? (
-              <div className="flex justify-center items-center flex-wrap gap-2">
-                {links.map((item) => (
-                  <div
-                    key={item._id}
-                    className="text-center p-3 rounded-md border border-zinc-200"
+
+      {/* Tabs de seleção */}
+      <div className="flex gap-4 bg-gray-100 rounded-full p-2 shadow-inner">
+        {["Files", "Links"].map((option) => (
+          <button
+            key={option}
+            onClick={() => {
+              setSelectedOption(option);
+              setDevice("");
+            }}
+            className={`px-6 py-2 rounded-full font-semibold transition-all ${
+              selectedOption === option
+                ? "bg-white shadow text-blue-600"
+                : "text-gray-500 hover:text-blue-500"
+            }`}
+          >
+            {option === "Files" ? "Arquivos" : "Links"}
+          </button>
+        ))}
+      </div>
+
+      {/* Área de conteúdo */}
+      <div className="w-full max-w-4xl bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+        {selectedOption === "Links" ? (
+          links.length > 0 ? (
+            <div className="grid sm:grid-cols-2 gap-4">
+              {links.map((item) => (
+                <div
+                  key={item._id}
+                  className="bg-gray-50 border border-gray-200 rounded-lg p-4 shadow hover:shadow-md transition-all"
+                >
+                  <div className="flex items-center gap-2 mb-2">
+                    <FiLink className="text-blue-500 text-xl" />
+                    <h3 className="font-semibold text-gray-800">{item.name}</h3>
+                  </div>
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline text-sm font-medium"
                   >
-                    <h3 className="font-medium text-lg">{item.name}</h3>
+                    Acessar agora
+                  </a>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-center text-gray-500 text-lg">
+              Nenhum link disponível no momento.
+            </p>
+          )
+        ) : (
+          <div className="flex flex-col items-center gap-6">
+            <select
+              className="px-4 py-2 rounded-md border border-gray-300 shadow-sm bg-white text-gray-700 font-medium w-full max-w-sm"
+              value={device}
+              onChange={(e) => setDevice(e.target.value)}
+            >
+              <option value="" disabled>
+                Selecione um dispositivo
+              </option>
+              {listDevices.map((d, idx) => (
+                <option key={idx} value={d}>
+                  {d}
+                </option>
+              ))}
+            </select>
+
+            {device && files.length > 0 ? (
+              <div className="w-full space-y-4">
+                {files.map((item, index) => (
+                  <div
+                    key={index}
+                    className="flex justify-between items-center bg-gray-50 border border-gray-200 rounded-lg p-4 shadow hover:shadow-md"
+                  >
+                    <div className="flex items-center gap-3">
+                      <FiFileText className="text-gray-500 text-xl" />
+                      <span className="text-gray-800 font-medium">
+                        {item.name}
+                      </span>
+                    </div>
                     <a
                       href={item.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-medium text-lg text-blue-500 hover:underline"
+                      className="flex items-center gap-1 bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-md font-semibold"
                     >
-                      Acessar Link
+                      <IoMdDownload className="text-lg" />
+                      Baixar
                     </a>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="h-full flex items-center justify-center">
-                <span className="font-medium text-xl">
-                  Sem links disponíveis
-                </span>
-              </div>
-            )
-          ) : (
-            <div className="flex flex-col gap-4 justify-center items-center h-full">
-              <select
-                className="px-3 py-1 rounded-md bg-white border border-zinc-200 outline-none hover:cursor-pointer font-medium"
-                value={device}
-                onChange={(e) => setDevice(e.target.value)}
-              >
-                <option value="" disabled>
-                  Selecione um dispositivo
-                </option>
-                {listDevices.map((deviceItem, index) => (
-                  <option key={index} value={deviceItem}>
-                    {deviceItem}
-                  </option>
-                ))}
-              </select>
-              {device && files.length > 0 ? (
-                <div className="flex flex-col gap-2 w-full">
-                  {files.map((item, index) => (
-                    <div
-                      key={index}
-                      className="flex justify-between items-center gap-2"
-                    >
-                      <h3 className="font-medium text-lg">{item.name}</h3>
-                      <a
-                        className="px-2 py-1 rounded-md bg-black text-white font-bold flex items-center gap-1 whitespace-nowrap"
-                        href={item.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <IoMdDownload />
-                        Baixar
-                      </a>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                device && (
-                  <span className="font-medium text-xl text-center leading-6">
-                    Sem arquivos disponíveis
-                  </span>
-                )
-              )}
-            </div>
-          )}
-        </div>
+              device && (
+                <p className="text-center text-gray-500 text-lg">
+                  Nenhum arquivo disponível para este dispositivo.
+                </p>
+              )
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

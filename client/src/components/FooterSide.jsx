@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
+import Logo from "../assets/img/logo.jpg";
 
 export default function FooterSide() {
   return (
     <footer className="z-10">
       <div className="flex justify-center items-center flex-col border-t border-zinc-200 ">
         <div className="md:p-10 p-3 flex md:justify-around justify-center flex-wrap md:flex-row flex-col w-full md:items-start items-center gap-3">
-          <div className="flex flex-col">
-            <h2 className="font-bold text-xl">Tcell Celulares</h2>
+          <div className="flex flex-col gap-1">
+            <img className="w-24 object-cover" src={Logo} alt="Tcell Logo" />
             <span className="text-sm text-zinc-700">
               Celulares e Informática
             </span>
