@@ -24,6 +24,7 @@ export default function LinksFiles() {
       const response = await api.get("/api/v1/link/list");
       setLinks(response.data.list);
     } catch (error) {
+      setLinks([]);
       console.error("Erro ao buscar links", error.message);
     }
   };
@@ -33,6 +34,7 @@ export default function LinksFiles() {
       const response = await api.get(`/api/v1/file/list?device=${device}`);
       setFiles(response.data.list);
     } catch (error) {
+      setFiles([]);
       console.error("Erro ao buscar arquivos", error.message);
     }
   };
