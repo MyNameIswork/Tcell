@@ -47,11 +47,13 @@ export default function Store() {
       const data = response.data.list || [];
       setProducts(data);
 
-      // Extrai categorias únicas
-      const allCategories = [...new Set(data.map((item) => item.category))];
+      const allCategories = [
+        ...new Set(data.map((item) => item?.category).filter(Boolean)),
+      ];
       setCategories(allCategories);
     } catch (error) {
       console.error("Erro ao carregar produtos:", error.message);
+      setProducts([]);
     }
   };
 
@@ -59,33 +61,32 @@ export default function Store() {
     let temp = [...products];
 
     if (search) {
-      temp = temp.filter((p) =>
-        p.name.toLowerCase().includes(search.toLowerCase())
+      temp = temp.filter(
+        (p) => p?.name && p.name.toLowerCase().includes(search.toLowerCase())
       );
     }
 
     if (priceMin) {
-      temp = temp.filter((p) => parseFloat(p.price) >= parseFloat(priceMin));
+      temp = temp.filter((p) => parseFloat(p?.price) >= parseFloat(priceMin));
     }
 
     if (priceMax) {
-      temp = temp.filter((p) => parseFloat(p.price) <= parseFloat(priceMax));
+      temp = temp.filter((p) => parseFloat(p?.price) <= parseFloat(priceMax));
     }
 
     if (selectedCategory) {
-      temp = temp.filter((p) => p.category === selectedCategory);
+      temp = temp.filter((p) => p?.category === selectedCategory);
     }
 
     switch (sortOrder) {
       case "preco_asc":
-        temp.sort((a, b) => a.price - b.price);
+        temp.sort((a, b) => parseFloat(a.price) - parseFloat(b.price));
         break;
       case "preco_desc":
-        temp.sort((a, b) => b.price - a.price);
+        temp.sort((a, b) => parseFloat(b.price) - parseFloat(a.price));
         break;
       default:
-        // Deixe como está (novidades ou ordem original)
-        break;
+        break; // "novidades" ou sem ordenação específica
     }
 
     setFiltered(temp);
@@ -98,7 +99,7 @@ export default function Store() {
       </section>
 
       <section className="flex flex-col md:flex-row gap-4 p-4">
-        {/* Filtro Lateral */}
+        {/* Sidebar de Filtro */}
         <aside className="w-full md:w-1/4 border rounded-md p-4 shadow-sm bg-white">
           <h2 className="text-lg font-semibold mb-4">Filtrar</h2>
 
