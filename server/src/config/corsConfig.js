@@ -5,6 +5,8 @@ export const corsConfig = {
         "https://tcellcelulares.com",
         "tcellcelulares.com",
         "https://www.tcellcelulares.com",
+        "https://tcellecommerce.onrender.com",
+        "https://tcellcelulares.netlify.app",
     ],
     credentials: true,
     methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
