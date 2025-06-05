@@ -3,7 +3,8 @@ import axios from "axios";
 console.log("Route: ", import.meta.env.VITE_API_BASE_URL);
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL, // URL base do .env
+  //baseURL: import.meta.env.VITE_API_BASE_URL, // URL base do .env
+  baseURL: "https://tcellcelulares.netlify.app",
 });
 
 export default api;
